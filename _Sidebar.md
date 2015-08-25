@@ -1,5 +1,3 @@
-**Home**
-
 [[Home]]
 
 **About witsGWAS**
