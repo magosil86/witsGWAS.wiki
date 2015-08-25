@@ -1,7 +1,6 @@
-
 ![witsGWAS_banner](https://cloud.githubusercontent.com/assets/8364031/9464185/15d26ab8-4b22-11e5-998d-844f6ba41cd5.png)
 
--Topics are located on the sidebar on the right.
+
 
 #Wiki Navigation
 
@@ -10,3 +9,4 @@
 | ![](https://cloud.githubusercontent.com/assets/8364031/9459114/f4521e8a-4af7-11e5-9a60-0fb7d50152e6.png) | ![](https://cloud.githubusercontent.com/assets/8364031/9459170/c6f23438-4af8-11e5-9d81-c228dcc2e183.png) | ![](https://cloud.githubusercontent.com/assets/8364031/9459254/aefe7f66-4af9-11e5-94ba-706b4dabe97b.png) | ![](https://cloud.githubusercontent.com/assets/8364031/9459423/a4e640b6-4afb-11e5-8bcd-c0c466d22ead.png) | ![](https://cloud.githubusercontent.com/assets/8364031/9459724/f8805ae2-4afe-11e5-9c38-24450b637021.png) |
 | [About witsGWAS](/mp911de/lettuce/wiki/About-lettuce) | [Getting started](/mp911de/lettuce/wiki/Getting-Started) | [Running pipelines](/mp911de/lettuce/wiki/Download) | [Extending pipelines](/mp911de/lettuce/wiki/Technical-Documentation) | [Getting help] (/mp911de/lettuce/wiki/Technical-Documentation)
 | What problem does witsGWAS solve? | What are the witsGWAS software dependencies? | A step-by-step guide with examples on running witsGWAS | A step-by-step guide on modifying witsGWAS pipelines and creating new ones| Trouble- shooting tips |
+
