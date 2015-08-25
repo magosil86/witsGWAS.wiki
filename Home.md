@@ -10,4 +10,5 @@
 | [About witsGWAS](/mp911de/lettuce/wiki/About-lettuce) | [Getting started](/mp911de/lettuce/wiki/Getting-Started) | [Running pipelines](/mp911de/lettuce/wiki/Download) | [Extending pipelines](/mp911de/lettuce/wiki/Technical-Documentation) | [Getting help] (/mp911de/lettuce/wiki/Technical-Documentation)
 | What problem does witsGWAS solve? | What are the witsGWAS software dependencies? | A step-by-step guide with examples on running witsGWAS | A step-by-step guide on modifying witsGWAS pipelines and creating new ones| Trouble- shooting tips |
 
+
 Please see the sidebar on the right for a detailed view of the topics.
