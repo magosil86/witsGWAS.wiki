@@ -3,7 +3,7 @@
 
 -Topics are located on the sidebar on the right.
 
-#Quick Navigation
+#Wiki Navigation
 
 | Overview | Setting up witsGWAS | Running pipelines | Extending pipelines | FAQ |
 | --- | --- | --- | --- | --- | 
