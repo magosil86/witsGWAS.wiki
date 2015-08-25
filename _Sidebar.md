@@ -21,4 +21,9 @@
 * [[Create a new pipeline]]
 * [[Examples]]
 
+**Getting help**
+
+* [[FAQ]]
+* [[Further reading]]
+
 
