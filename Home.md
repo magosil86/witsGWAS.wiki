@@ -11,4 +11,4 @@ witsGWAS is a simple human GWAS analysis workflow built at the [Sydney Brenner I
 | What problem does witsGWAS solve? | What are the witsGWAS software dependencies? | A step-by-step guide with examples on running witsGWAS | A step-by-step guide on modifying witsGWAS pipelines and creating new ones| Trouble- shooting tips |
 
 
-Please see the sidebar on the right for a detailed view of the topics.
+**Please see the sidebar on the right for a detailed view of the topics**.
