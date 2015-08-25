@@ -23,6 +23,12 @@
 * [[Create a new pipeline]]
 * [[Examples]]
 
+
+**Advanced GWAS topics**
+* [[Advanced association testing]]
+* [[PCA analysis]]
+* [[Admixture analysis]]
+
 **Getting help**
 
 * [[FAQ]]
