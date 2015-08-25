@@ -1,7 +1,9 @@
-#witsGWAS wiki 
+
+![witsGWAS_banner](https://cloud.githubusercontent.com/assets/8364031/9464185/15d26ab8-4b22-11e5-998d-844f6ba41cd5.png)
+
 -Topics are located on the sidebar on the right.
 
-#Navigation
+#Quick Navigation
 
 | Overview | Setting up witsGWAS | Running pipelines | Extending pipelines | FAQ |
 | --- | --- | --- | --- | --- | 
