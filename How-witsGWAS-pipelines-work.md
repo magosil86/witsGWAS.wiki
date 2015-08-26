@@ -58,7 +58,11 @@ A good way to get a sense of the pipeline is to display the pipeline visually in
 ```bash
 rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style flowchart
 ```
- * Finally, `cd` into `witsGWAS/projects/project_name` directory to view the newly generated flowchart  
+ * Finally, `cd` into `witsGWAS/projects/project_name` directory to view the newly generated flowchart
+
+The diagram below shows an example of a typical flowchart. Specifically, it illustrates the flowchart for the Affymetrix QC pipeline.
+
+![Affy flowchart](https://cloud.githubusercontent.com/assets/8364031/9478104/2ffdfa48-4b76-11e5-9363-ab33f1c0ae6e.png) 
 
 
 A more detailed view of the pipeline showing the exact inputs and output files as they pass through the pipeline can be obtained by printing out all the jobs that will be run
@@ -69,8 +73,13 @@ A more detailed view of the pipeline showing the exact inputs and output files a
  * Next, type the command below at the unix prompt
 
 ```bash
-rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style flowchart
+rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style print
 ```
+
+
+The diagram below shows an example of a typical pipeline printout. Specifically, it illustrates tasks in the Affymetrix QC pipeline.
+
+![pipeline printout](https://cloud.githubusercontent.com/assets/8364031/9505639/db23213c-4c43-11e5-82c9-d794f489de54.png)
 
 ## Unpacking the details
 
