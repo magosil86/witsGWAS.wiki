@@ -12,7 +12,7 @@
 
 **Running pipelines**
 
-* [[Understanding witsGWAS pipelines]]
+* [[How witsGWAS pipelines work]]
 * [[Affymetrix QC pipeline]]
 * [[PLINK QC pipeline]]
 * [[Association testing pipeline]]
