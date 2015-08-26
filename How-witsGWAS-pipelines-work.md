@@ -82,8 +82,13 @@ The diagram below shows an example of a typical pipeline printout. Specifically,
 
 ![pipeline printout](https://cloud.githubusercontent.com/assets/8364031/9506847/b0b9ea46-4c4a-11e5-81cc-45bb31fae579.png)
 
-## Unpacking the details
 
-### understanding the pipeline printout
-### understanding the flowchart
-### understanding the pipeline run results
+Having inspected the pipeline we can now run the pipeline. Type the command below at the unix prompt
+
+```bash
+rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style run
+```
+
+**Key point:** Notice how we can run the pipeline, generate the pipeline flowchart and pipeline printout, just by varying the options supplied to the `--style` flag.
+
+## understanding the pipeline results
