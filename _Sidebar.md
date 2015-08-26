@@ -1,6 +1,7 @@
 [[Home]]
 
 **About witsGWAS**
+* [[Overview | About witsGWAS]]
 * [[What problem does witsGWAS solve?]]
 * [[witsGWAS design principles]]
 * [[History of witsGWAS]]
