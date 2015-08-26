@@ -19,6 +19,14 @@ Each witsGWAS pipeline is made up of 4 core python scripts. These include:
 
 *Note: Resource allocations are NOT fixed across all tasks, rather they vary from task -to- task*  
 
+* `PipelineUserInput.py` (Configuration file 3)
+
+* Allows the user to supply inputs to `pipeline_name_config.py` making the Ruffus pipeline interactive, these include:
+ * project_name and author
+ * QC cutoffs (e.g. for heterozygosity and missingness)
+ * Locations of input files (.CEL files and plink binary files) and library files
+ * Specifying the availability of sex info for checking differential missingness
+ 
 ## Diving in
 detailed diagram of pipeline scripts
 
