@@ -62,7 +62,8 @@ rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_con
 
 The diagram below shows an example of a typical flowchart. Specifically, it illustrates the flowchart for the Affymetrix QC pipeline.
 
-![Affy flowchart](https://cloud.githubusercontent.com/assets/8364031/9478104/2ffdfa48-4b76-11e5-9363-ab33f1c0ae6e.png) 
+![Affy flowchart](https://cloud.githubusercontent.com/assets/8364031/9478104/2ffdfa48-4b76-11e5-9363-ab33f1c0ae6e.png)  
+
 
 
 A more detailed view of the pipeline showing the exact inputs and output files as they pass through the pipeline can be obtained by printing out all the jobs that will be run
@@ -79,7 +80,7 @@ rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_con
 
 The diagram below shows an example of a typical pipeline printout. Specifically, it illustrates tasks in the Affymetrix QC pipeline.
 
-![pipeline printout](https://cloud.githubusercontent.com/assets/8364031/9505639/db23213c-4c43-11e5-82c9-d794f489de54.png)
+![pipeline printout](https://cloud.githubusercontent.com/assets/8364031/9506847/b0b9ea46-4c4a-11e5-81cc-45bb31fae579.png)
 
 ## Unpacking the details
 
