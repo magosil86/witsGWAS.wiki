@@ -7,7 +7,7 @@ witsGWAS is a simple human GWAS analysis workflow built at the [Sydney Brenner I
 | Overview | Setting up witsGWAS | Running pipelines | Extending pipelines | FAQ |
 | --- | --- | --- | --- | --- | 
 | ![](https://cloud.githubusercontent.com/assets/8364031/9459114/f4521e8a-4af7-11e5-9a60-0fb7d50152e6.png) | ![](https://cloud.githubusercontent.com/assets/8364031/9459170/c6f23438-4af8-11e5-9d81-c228dcc2e183.png) | ![](https://cloud.githubusercontent.com/assets/8364031/9459254/aefe7f66-4af9-11e5-94ba-706b4dabe97b.png) | ![](https://cloud.githubusercontent.com/assets/8364031/9459423/a4e640b6-4afb-11e5-8bcd-c0c466d22ead.png) | ![](https://cloud.githubusercontent.com/assets/8364031/9459724/f8805ae2-4afe-11e5-9c38-24450b637021.png) |
-| [About witsGWAS](https://github.com/magosil86/witsGWAS/wiki/About-witsGWAS) | [Getting started](https://github.com/magosil86/witsGWAS/wiki/Getting-Started) | [Running pipelines]() | [Extending pipelines]() | [Getting help] ()
+| [About witsGWAS](https://github.com/magosil86/witsGWAS/wiki/About-witsGWAS) | [Getting started](https://github.com/magosil86/witsGWAS/wiki/Getting-Started) | [Running pipelines](https://github.com/magosil86/witsGWAS/wiki/Running-pipelines) | [Extending pipelines](https://github.com/magosil86/witsGWAS/wiki/Extending-pipelines) | [Getting help] (https://github.com/magosil86/witsGWAS/wiki/Getting-help)
 | What problem does witsGWAS solve? | What are the witsGWAS software dependencies? | A step-by-step guide with examples on running witsGWAS | A step-by-step guide on modifying witsGWAS pipelines and creating new ones| Trouble- shooting tips |
 
 
