@@ -6,7 +6,7 @@ Each witsGWAS pipeline is made up of 4 core python scripts. These include:
 * A listing of all the tasks to be carried out 
 
 `pipeline_name_config.py` (Configuration file 1)
-* Supplies Ruffus pipeline with the location of the input data and library files (e.g. for Affymetrix QC)
+* Supplies the Ruffus pipeline with the location of the input data and library files (e.g. for Affymetrix QC)
 * Specifies the log directory
 * Supplies default Rubra settings to manage the Ruffus pipeline e.g. maximum parallelism of the pipeline and logging verbosity
 
