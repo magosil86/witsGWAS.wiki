@@ -89,6 +89,47 @@ Having inspected the pipeline we can now run the pipeline. Type the command belo
 rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style run
 ```
 
+The results of the pipeline run will be stored in the `witsGWAS/projects/` directory.
+
+The screen grab below illustrates what the user sees when a pipeline run is in progress. Specifically, it displays the progress of tasks during an Affymetrix QC pipeline run.
+
+![pipeline_run](https://cloud.githubusercontent.com/assets/8364031/9508407/64b21898-4c55-11e5-8612-e81c5787c91d.png)
+
 **Key point:** Notice how we can run the pipeline, generate the pipeline flowchart and pipeline printout, just by varying the options supplied to the `--style` flag.
 
-## understanding the pipeline results
+## Understanding the pipeline results
+
+Check the pipeline results for incomplete tasks and errors.
+
+The `log_pipeline/` directory has three types of files: `.e` (error file), `.o` (output files) and `.pbs` (PBS shell script)
+
+ * PBS scripts
+
+The pipeline generates a PBS bash script for each task. These can be useful for running tasks outside the pipeline. Furthermore, they can provide valuable insight when debugging failed pipeline runs.
+
+ * `.o` (output files)
+In addition to results in the project folder, some results are written to `.o` as well. Hence it always useful to check these as well
+
+ * `.e` (error files)
+Successfully completed tasks should have a `.e` file size of zero
+
+ * `.Success` (Flag files)
+`.Success` files are generated for each completed task. They can be useful in tracing the source of a failed pipeline run as incomplete tasks will be missing flag files.
+
+Inspect all the intermediate files generated during the pipeline run to ensure that the results are reasonable.
+
+
+### plots
+plots generated during the pipeline run are stored in the `pipeline_plots/` directory
+
+## Repeating specific pipeline tasks
+
+## Repeat all tasks after a particular point
+
+## Pause the pipeline
+
+## Further reading
+ * link to Ruffus manual
+ * link to Rubra site
+
+
