@@ -1,11 +1,7 @@
 
 ## Organization of the witsGWAS code base
 
-witsGWAS
-
-       |->  scripts projects 
- 
-                       |-> log_pipeline  
+![pipeline_directory_structure](https://cloud.githubusercontent.com/assets/8364031/9513230/65dea050-4c8d-11e5-86c5-94201f1b33ec.png)
 
 ## General pipeline structure
 
