@@ -7,7 +7,6 @@
 **Getting started**
 
 * [[Installing witsGWAS]]
-* [[Configuration]]
 
 **Running pipelines**
 
