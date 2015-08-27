@@ -120,7 +120,7 @@ plots generated during the pipeline run are stored in the `pipeline_plots/` dire
 
 ## Repeating pipeline tasks
 
-### Repeat a single task
+Repeat a single task
 
 After running the pipeline and reviewing the results it is sometimes useful to re -run particular tasks with updated information e.g. (changing HWE or missingness cutoffs)
 
@@ -130,7 +130,7 @@ To re -run a single task, the command below at the unix prompt
 rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task_name' --style run
 ```
 
-### Repeat multiple tasks
+Repeat multiple tasks
 
 To re -run multiple tasks, the command below at the unix prompt
 
@@ -142,6 +142,7 @@ rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_con
 ## Interrupting a running pipeline
 
 Type `ctrl -c` at the unix prompt
+
 
 ## Explore available pipelines in witsGWAS
 | [[Affymetrix QC pipeline]] | [[PLINK QC pipeline]] | [[Association testing pipeline]] | 
