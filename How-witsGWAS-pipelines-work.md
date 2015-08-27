@@ -139,17 +139,17 @@ rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_con
 ```
 
 
-## Interrupting a running pipeline
+### Interrupting a running pipeline
 
 Type `ctrl -c` at the unix prompt
 
 
-## Explore available pipelines in witsGWAS
+### Explore available pipelines in witsGWAS
 | [[Affymetrix QC pipeline]] | [[PLINK QC pipeline]] | [[Association testing pipeline]] | 
 
 
 
-## Further reading
+### Further reading
  * [Ruffus 2.6.3](http://www.ruffus.org.uk/index.html) 
  * [Ruffus 2.2](http://llew.org.uk/ruffus/tutorials/manual/manual_introduction.html)
  * [Rubra](https://github.com/bjpop/rubra)
