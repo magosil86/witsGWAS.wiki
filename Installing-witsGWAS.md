@@ -1,0 +1,1 @@
+How to download the repo onto ones home directory
