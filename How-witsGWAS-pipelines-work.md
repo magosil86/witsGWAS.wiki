@@ -43,6 +43,14 @@ These include:
  * Locations of input files (.CEL files and PLINK binary files) and library files
  * Specifying the availability of sex info for checking differential missingness in the PLINK QC pipeline
 
+## Connecting the Ruffus pipeline to the Server
+
+![rubra_connects_ruffuspipeline_to_the_server](https://cloud.githubusercontent.com/assets/8364031/9544002/945b3506-4d7d-11e5-9808-bdb9b9b11330.png) 
+
+witsGWAS employs Rubra (a distributed bioinformatics pipeline system) to manage sending tasks to the server. For each task/job, Rubra generates a PBS Job script and sends it to the cluster. Importantly, Rubra waits courteously for the job to complete before sending another one.
+
+
+
 ## Putting it all together
 
 A good way to get a sense of the pipeline is to display the pipeline visually in a flowchart
