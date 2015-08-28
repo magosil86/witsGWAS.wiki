@@ -112,13 +112,13 @@ The `log_pipeline/` directory has three types of files: `.e` (error file), `.o` 
 The pipeline generates a PBS bash script for each task. These can be useful for running tasks outside the pipeline. Furthermore, they can provide valuable insight when debugging failed pipeline runs.
 
  * `.o` (output files)
-In addition to results in the project folder, some results are written to `.o` as well. Hence it always useful to check these as well
+In addition to results in the project folder, some results are written to `.o` as well. Hence it always useful to check these.
 
  * `.e` (error files)
 Successfully completed tasks should have a `.e` file size of zero
 
  * `.Success` (Flag files)
-`.Success` files are generated for each completed task. They can be useful in tracing the source of a failed pipeline run as incomplete tasks will be missing flag files.
+`.Success` files are generated for each completed task and facilitate checkpointing of the pipeline. They can be useful in tracing the source of a failed pipeline run as incomplete tasks will be missing flag files.
 
 Inspect all the intermediate files generated during the pipeline run to ensure that the results are reasonable.
 
