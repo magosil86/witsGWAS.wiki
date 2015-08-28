@@ -132,17 +132,19 @@ Repeat a single task
 
 After running the pipeline and reviewing the results it is sometimes useful to re -run particular tasks with updated information e.g. (changing HWE or missingness cutoffs)
 
-To re -run a single task, the command below at the unix prompt
+To re -run a single task, type the commands below at the unix prompt
 
 ```bash
+cd witsGWAS/
 rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task_name' --style run
 ```
 
 Repeat multiple tasks
 
-To re -run multiple tasks, the command below at the unix prompt
+To re -run multiple tasks, type the commands below at the unix prompt
 
 ```bash
+cd witsGWAS/
 rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task1_name' 'task2_name' --style run
 ```
 
