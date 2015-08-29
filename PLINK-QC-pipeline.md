@@ -10,6 +10,7 @@ This program implements a QC workflow for human GWAS analysis using PLINK binary
 1. discordant sex information
 2. SNP missingness 
 3. heterozygosity scores
+4. relatedness
 
 **SNP QC tasks include checking:**
 
