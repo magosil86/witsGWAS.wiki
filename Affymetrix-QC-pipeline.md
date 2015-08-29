@@ -11,6 +11,9 @@ Affymetrix Power Tools (APT) version: 1.15.2
 Following genotype calling, the Affymetrix QC pipeline converts the birdseed calls to plink format
 (.map and .ped) files.
 
+Handling of missing rs IDs:  
+missing rs IDs are replaced with dummy IDs, whereby the nomenclature for the dummy IDs is “rs(chromosome)_position”. If one of the SNPs with a dummy ID has a significant association later in the GWAS analysis, then a search for the rs ID could be carried out using the dummy ID.
+
 
 
 **Pipeline files needed to run QC on Affymetrix raw data**
