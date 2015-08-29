@@ -55,14 +55,20 @@ witsGWAS employs Rubra (a distributed bioinformatics pipeline system) to manage 
 
 A good way to get a sense of the pipeline is to display the pipeline visually in a flowchart
 
- * First, log in to a worker node on the cluster e.g. `qsub -I -q medium` and `cd` into the witsGWAS directory
-
- * Then, type the command below at the unix prompt
+ * To generate a flowchart, type the commands below at the unix prompt
 
 ```bash
+cd witsGWAS/
 rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style flowchart
 ```
- * Finally, `cd` into `witsGWAS/projects/project_name` directory to view the newly generated flowchart
+
+**Side note for WITS cluster users:** Need to log into a worker node on the cluster first, as flowcharts can't be generated from cream
+
+`qsub -I -q medium`
+
+ * Then, `cd` into current project directory to view the newly generated flowchart. 
+
+**Note:** Projects are named as follows: `projectname-pipeline-author-timestamp` e.g. `witsGWAS/projects/SLOTH-qcaffy-Magosi-2015-08-20_10-09-36/`
 
 The diagram below shows an example of a typical flowchart. Specifically, it illustrates the flowchart for the Affymetrix QC pipeline.
 
@@ -93,7 +99,7 @@ Having inspected the pipeline we can now run the pipeline. Type the command belo
 rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style run
 ```
 
-The results of the pipeline run will be stored in the `witsGWAS/projects/` directory.
+The results of the pipeline run will be stored in the current project directory `witsGWAS/projects/projectname-pipeline-author-timestamp/`.
 
 The screen grab below illustrates what the user sees when a pipeline run is in progress. Specifically, it displays the progress of tasks during an Affymetrix QC pipeline run.
 
@@ -139,7 +145,7 @@ cd witsGWAS/
 rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task_name' --style run
 ```
 
-Repeat multiple tasks
+Repeat multiple tasks 
 
 To re -run multiple tasks, type the commands below at the unix prompt
 
@@ -148,6 +154,19 @@ cd witsGWAS/
 rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task1_name' 'task2_name' --style run
 ```
 
+
+Using `.pbs` files to repeat tasks
+
+To repeat a task outside the pipeline, type the commands below at the unix prompt
+
+An example using the PLINK QC pipeline
+
+```bash
+cd witsGWAS/projects/SMX-qcplink-Magosi-2015-08-29_04-22-35/
+qsub log_qcplink_tasks1-5of20/generate_miss_het_plot.3191292.pbs
+```
+
+**Important:** Repeating tasks outside the pipeline i.e. with .pbs scripts does NOT produce .Success files
 
 ### Interrupting a running pipeline
 
