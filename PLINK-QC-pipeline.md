@@ -91,6 +91,7 @@ rubra pipeline_qcplink_tasks1-5of20.py --config pipeline_qcplink_tasks1-5of20_co
 cd witsGWAS/
 rubra pipeline_qcplink_tasks1-5of20.py --config pipeline_qcplink_tasks1-5of20_config.py pipeline_qcplink_tasks1-5of20_stages_config.py PlinkUserInput.py --style print
 ```
+A printout of the pipeline tasks will be shown on screen (stdout).
 
 ## Running tasks 1-5 of the PLINK QC pipeline
 
@@ -98,6 +99,8 @@ rubra pipeline_qcplink_tasks1-5of20.py --config pipeline_qcplink_tasks1-5of20_co
 cd witsGWAS/
 rubra pipeline_qcplink_tasks1-5of20.py --config pipeline_qcplink_tasks1-5of20_config.py pipeline_qcplink_tasks1-5of20_stages_config.py PlinkUserInput.py --style run
 ```
+A new folder for the results will be created under the `witsGWAS/projects/` directory
+
 **Tip:** Running pipelines from within screen sessions minimizes the chances of the pipeline run being interrupted by broken network connections.
 
 
