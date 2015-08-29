@@ -37,3 +37,34 @@ To facilitate user interaction, the pipeline tasks have been grouped into smalle
 **Reference:**
 Anderson, C. et al. Data quality control in genetic case-control association studies. 
 Nature Protocols. 5, 1564-1573, 2010
+
+
+### Running `pipeline_qcplink_tasks1-5of20.py`
+
+**Pipeline files needed to run tasks 1-5**
+
+1. `pipeline_qcplink_tasks1-5of20.py`   
+2. `pipeline_qcplink_tasks1-5of20_config.py` 
+3. `pipeline_qcplink_tasks1-5of20_stages_config.py`
+4. `PlinkUserInput.py`
+
+**Note:** The above files should be visible from the `witsGWAS/` directory
+
+### Running `pipeline_qcplink_tasks6-14of20.py`
+
+**Pipeline files needed to run tasks 6-14**
+
+1. `pipeline_qcplink_tasks6-14of20.py`   
+2. `pipeline_qcplink_tasks6-14of20_config.py` 
+3. `pipeline_qcplink_tasks6-14of20_stages_config.py`
+4. `PlinkUserInput.py`
+
+### Running `pipeline_qcplink_tasks15-20of20.py`
+
+**Pipeline files needed to run tasks 15-20**
+
+1. `pipeline_qcplink_tasks15-20of20.py`   
+2. `pipeline_qcplink_tasks15-20of20_config.py` 
+3. `pipeline_qcplink_tasks15-20of20_stages_config.py`
+4. `PlinkUserInput.py`
+
