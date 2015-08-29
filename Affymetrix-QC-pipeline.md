@@ -94,3 +94,5 @@ E-MTAB-3340-qcaffy-Magosi-2015-08-24_06-53-30/probeset_geno_results_2nd_pass
 E-MTAB-3340-qcaffy-Magosi-2015-08-24_06-53-30/birdseed_to_plink
 E-MTAB-3340-qcaffy-Magosi-2015-08-24_06-53-30/log_qcaffymetrix
 pipeline_qcaffymetrix.log
+
+## Example dataset with results of analysis
