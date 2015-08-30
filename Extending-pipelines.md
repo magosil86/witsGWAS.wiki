@@ -43,6 +43,8 @@ This symbolizes the idea that file_a will be used to generate file_b
 
 4. A call to runStageCheck prompts Rubra to generate a PBS shell script in order to send the job/task to the batch queue system (i.e. cluster).
 
+See [Ruffus manual](http://www.ruffus.org.uk/tutorials/new_tutorial/introduction.html#new-manual-introduction)
+
 **Keypoint:** Ruffus pipelines are modularized hence each task will only have one main function.
 
 **Editing the `pipeline_qcplink_tasks15-20of20.py` (Ruffus pipeline)**
@@ -60,3 +62,5 @@ This symbolizes the idea that file_a will be used to generate file_b
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt6](https://cloud.githubusercontent.com/assets/8364031/9568071/95f0a1bc-4f3f-11e5-8493-940c5e06e567.png)
 
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt7](https://cloud.githubusercontent.com/assets/8364031/9568091/68df9d44-4f40-11e5-997e-9c914730b8c6.png)
+
+**Adding the new tasks**
