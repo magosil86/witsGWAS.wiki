@@ -45,7 +45,9 @@ These include:
 
 ## Connecting the Ruffus pipeline to the Server
 
-![rubra_connects_ruffuspipeline_to_the_server](https://cloud.githubusercontent.com/assets/8364031/9544002/945b3506-4d7d-11e5-9808-bdb9b9b11330.png) 
+
+![rubra_connects_ruffuspipeline_to_the_server](https://cloud.githubusercontent.com/assets/8364031/9565762/a64d01f0-4ee4-11e5-86d9-71490ae832c9.png) 
+
 
 witsGWAS employs Rubra (a distributed bioinformatics pipeline system) to manage sending tasks to the server. For each task/job, Rubra generates a PBS Job script and sends it to the cluster. Importantly, Rubra waits courteously for the job to complete before sending another one.
 
