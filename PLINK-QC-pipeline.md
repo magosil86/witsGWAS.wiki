@@ -34,6 +34,13 @@ To facilitate user interaction, the pipeline tasks have been grouped into smalle
 2. `pipeline_qcplink_tasks6-14of20.py`
 3. `pipeline_qcplink_tasks15-20of20.py`
 
+**Important note:** 
+Individuals identified as being duplicates or being closely related IBD > 0.1875 are written to fail_IBD_qcplink.txt but are NOT removed during QC. It is left up to the user discretion to decide the point at which they would like to remove those individuals from the dataset. At that point they can be removed using the PLINK command below:
+
+```bash
+plink --bfile qced_plink --remove fail_IBD_qcplink.txt --make-bed --out clean_inds_qcplink
+```
+
 **Reference:**
 Anderson, C. et al. Data quality control in genetic case-control association studies. 
 Nature Protocols. 5, 1564-1573, 2010
