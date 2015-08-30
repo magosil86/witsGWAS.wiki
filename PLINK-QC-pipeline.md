@@ -233,3 +233,4 @@ rubra pipeline_qcplink_tasks15-20of20.py --config pipeline_qcplink_tasks15-20of2
 The results from running tasks 15-20 will be added to the project folder created during the PLINK QC pipeline run for tasks 1-5
 
 
+## Example dataset with results of analysis
