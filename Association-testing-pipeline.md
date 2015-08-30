@@ -97,7 +97,7 @@ rubra pipeline_assoc_testing.py --config pipeline_assoc_testing_config.py pipeli
 
 
 
-# Viewing the inputs and expected outputs of each task/job via a pipeline printout
+## Viewing the inputs and expected outputs of each task/job via a pipeline printout
 
 ```bash
 cd witsGWAS/
