@@ -43,7 +43,43 @@ Pipeline can be extended in future to include:
 See [extending pipelines](https://github.com/magosil86/witsGWAS/wiki/Extending-pipelines) for templates
 
 
+**Reference:**
+
+Clarke, G. et al. Basic statistical analysis in genetic case-control studies. Nature Protocols 6: 121-33, 2011
+
+### Running `pipeline_assoc_testing.py`
+
+**Pipeline files needed to run basic association testing**
+
+1. `pipeline_assoc_testing.py`   
+2. `pipeline_assoc_testing_config.py` 
+3. `pipeline_assoc_testing_stages_config.py`
+4. `AssocUserInput.py`
+
+
+**Note:** The above files should be visible from the `witsGWAS/` directory
+
+
+**Update the `AssocUserInput.py` in preparation for running the Association testing pipeline**
+
+`cd witsGWAS/`
+
+Edit the following variables in `AssocUserInput.py`
+
+`emacs witsGWAS/AssocUserInput.py`
+
+
+| Variables       | Description   | Value type    |
+| :-------------  |:------------- |:------------- |
+| projectname     | name of project as one word (e.g. RAW_GWA_DATA) | String | 
+| author          | project author | String |
+| sexinfo_available | Specifies whether sex information is available | Boolean |
+| plink_binary_files | Path to PLINK binaries  | String |
+| cut_maf         | Specifies maf cutoff  | Float |
+| conf_int_cutoff | Specifies confidence intervals | Float |
+
 
 
 ![flowchart_assoc_smx](https://cloud.githubusercontent.com/assets/8364031/9566050/52134a72-4ef3-11e5-835d-b798fdf42e6c.png)
+
 
