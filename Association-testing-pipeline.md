@@ -117,7 +117,7 @@ A new folder for the results will be created under the `witsGWAS/projects/` dire
 **Tip:** Running pipelines from within screen sessions minimizes the chances of the pipeline run being interrupted by broken network connections.
 
 
-
+## Example dataset with results of analysis
 
 
 
