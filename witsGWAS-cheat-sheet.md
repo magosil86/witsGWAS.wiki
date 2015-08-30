@@ -10,7 +10,7 @@ see [Guide](https://github.com/magosil86/witsGWAS/wiki/How-witsGWAS-pipelines-wo
 
 | Action       | Syntax        |
 | :-------------  |:------------- | 
-| generate pipeline flowchart     | rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style flowchart | 
-| generate pipeline printout     | rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style printout |   
-| run pipeline          | rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style run |   
-| repeat tasks    | rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task_name' --style run |
+| generate pipeline flowchart     | `rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style flowchart` | 
+| generate pipeline printout     | `rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style printout` |   
+| run pipeline          | `rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style run` |   
+| repeat tasks    | `rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task_name' --style run` |
