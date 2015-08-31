@@ -189,7 +189,7 @@ def do_pca_on_pruned_qcedplink(inputs, outputs):
 ```
 
 
-**Saving the extended pipeline**
+**Saving**
 
 Save the extended `pipeline_qcplink_tasks15-20of20.py` file as `pipeline_qcplink_tasks15-20of20_extended.py`
 
