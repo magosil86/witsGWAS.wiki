@@ -53,11 +53,14 @@ See [Ruffus manual](http://www.ruffus.org.uk/tutorials/new_tutorial/introduction
 
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt2](https://cloud.githubusercontent.com/assets/8364031/9567221/215ee92e-4f23-11e5-87ae-c391e6b5249a.png)
 
-<< **_Adding a new variable called fully_qced_plink_bfiles_** >>
+<< **_Adding two new variables called: fully_qced_plink_bfiles and qced_plink_pruned_** >>
 
 ```bash
 # path to plink binary files resulting from PLINK QC
 fully_qced_plink_bfiles = (os.path.join(witsGWAS_SCRIPTS_ROOT_DIR, SC.CURRENT_PROJECT_DIR) + "qced_plink")
+
+# path to plink binary files resulting from prunning PLINK QCed files
+qced_plink_pruned_bfiles = (os.path.join(witsGWAS_SCRIPTS_ROOT_DIR, SC.CURRENT_PROJECT_DIR) + "qced_plink_pruned")
 ```
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt3](https://cloud.githubusercontent.com/assets/8364031/9567273/c2a4af84-4f24-11e5-95fe-7e36c325696c.png)
 
@@ -159,5 +162,13 @@ def extract_prunein_qcedplink_for_pca(inputs, outputs):
     runStageCheck('extract_prunein_qcedplink_for_pca', flagFile, fully_qced_plink_bfiles, prune_in_snps)                             
     print "Task 20.3 completed successfully \n"
 ```
+**Note:** Introducing additional inputs means that the inputs parameter in the main function 
+`extract_prunein_qcedplink_for_pca` is now a list: i.e. [`qcplink.QcedPlinkPruneIn.Success, qced_plink_pruned.prune.in`]
 
+**Appending task 3 of 3: Extract the .prune.in SNPs**
+
+
+**Saving the extended pipeline**
+
+Save the extended `pipeline_qcplink_tasks15-20of20.py` file as `pipeline_qcplink_tasks15-20of20_extended.py`
 
