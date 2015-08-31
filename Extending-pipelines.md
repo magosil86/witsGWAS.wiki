@@ -47,7 +47,7 @@ See [Ruffus manual](http://www.ruffus.org.uk/tutorials/new_tutorial/introduction
 
 **Keypoint:** Ruffus pipelines are modularized hence each task will only have one main function.
 
-**Editing the `pipeline_qcplink_tasks15-20of20.py` (Ruffus pipeline)**
+**Phase1- Editing the `pipeline_qcplink_tasks15-20of20.py` (Ruffus pipeline)**
 
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt1](https://cloud.githubusercontent.com/assets/8364031/9567168/7ba49ce6-4f21-11e5-981d-32a3236eb28a.png)
 
@@ -166,6 +166,27 @@ def extract_prunein_qcedplink_for_pca(inputs, outputs):
 `extract_prunein_qcedplink_for_pca` is now a list: i.e. [`qcplink.QcedPlinkPruneIn.Success, qced_plink_pruned.prune.in`]
 
 **Appending task 3 of 3: Extract the .prune.in SNPs**
+
+```python
+#Task20.4: qced_plink_pruned.{fam, bim, bed} -> qced_plink_pruned.pca.evec                # Goal of the task
+
+@transform("qcplink.QcedPlinkPruned.Success",                                             # Input prefix      = qcplink
+           suffix('.QcedPlinkPruned.Success'),                                            # Input suffix      = .QcedPlinkPruned.Success
+           '.QcedPlinkPrunedPCA.Success')                                                 # Output suffix     = .QcedPlinkPrunedPCA.Success
+
+def do_pca_on_pruned_qcedplink(inputs, outputs):
+                                            
+    """
+    Run PCA on qced_plink_pruned.{fam, bim, bed} to determine whether the cases and 
+    controls are from similar populations.
+    """
+                                                                   
+    flagFile = outputs 
+    print ("Run PCA on qced_plink_pruned.{fam, bim, bed} to determine whether the cases and \n"
+    " controls are from similar populations")
+    runStageCheck('do_pca_on_pruned_qcedplink', flagFile, qced_plink_pruned_bfiles)                             
+    print "Task 20.4 completed successfully \n"
+```
 
 
 **Saving the extended pipeline**
