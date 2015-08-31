@@ -71,7 +71,7 @@ fully_qced_plink_bfiles = (os.path.join(witsGWAS_SCRIPTS_ROOT_DIR, SC.CURRENT_PR
 
 << **_Adding the three new tasks (Prunning, extraction and PCA) to the pipeline_** >>
 
-**Prunning task**
+**Appending task 1 of 3: Prunning**
 
 **First step:** Write out the goal of the task
 
@@ -134,3 +134,30 @@ def prune_qced_plink_for_pca(inputs, outputs):
 2. The command that the main function carries out will be specified in the file: `pipeline_qcplink_tasks15-20of20_stages_config.py` 
 3. By invoking runStageCheck, the command corresponding to the `prune_qced_plink_for_pca` task in `pipeline_qcplink_tasks15-20of20_stages_config.py` will receive the variables: `flagFile` and `fully_qced_plink_bfiles` as its inputs.
 4. Global variables e.g. `fully_qced_plink_bfiles` need NOT be passed through the main function as parameters for them to be used in runStageCheck
+
+**Appending task 2 of 3: Extract the .prune.in SNPs**
+
+```python
+#Task20.3: qced_plink_pruned.prune.in -> qced_plink_pruned.{fam, bim, bed}                # Goal of the task
+
+@transform("qcplink.QcedPlinkPruneIn.Success",                                            # Input prefix      = qcplink
+           suffix('.QcedPlinkPruneIn.Success'),                                           # Input suffix      = .QcedPlinkPruneIn.Success
+           add_inputs("qced_plink_pruned.prune.in"),                                      # add_inputs        = qced_plink_pruned.prune.in
+           '.QcedPlinkPruned.Success')                                                    # Output suffix     = .QcedPlinkPruned.Success
+
+def extract_prunein_qcedplink_for_pca(inputs, outputs):                                            
+     """
+    Generate a subset of SNPs that are in approximate LD (Linkage disequilibrium) with each other
+    in preparation for running PCA
+    """
+    
+    prune_in_snps = inputs[1]                                                             # assigning qced_plink_pruned.prune.in to prune_in_snps
+                                                               
+    flagFile = outputs                                                                              
+    print ("Generating a subset of SNPs that are in approximate LD (Linkage disequilibrium) \n"
+    " with each other in preparation for running PCA")
+    runStageCheck('extract_prunein_qcedplink_for_pca', flagFile, fully_qced_plink_bfiles, prune_in_snps)                             
+    print "Task 20.3 completed successfully \n"
+```
+
+
