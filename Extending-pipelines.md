@@ -49,6 +49,7 @@ See [Ruffus manual](http://www.ruffus.org.uk/tutorials/new_tutorial/introduction
 
 ### **Phase1- Editing `pipeline_qcplink_tasks15-20of20.py` (Ruffus pipeline)**
 
+
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt1](https://cloud.githubusercontent.com/assets/8364031/9567168/7ba49ce6-4f21-11e5-981d-32a3236eb28a.png)
 
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt2](https://cloud.githubusercontent.com/assets/8364031/9567221/215ee92e-4f23-11e5-87ae-c391e6b5249a.png)
@@ -195,6 +196,7 @@ Save the extended `pipeline_qcplink_tasks15-20of20.py` file as **`pipeline_qcpli
 
 ### **Phase2- Editing `pipeline_qcplink_tasks15-20of20_config.py` (Pipeline config)**
 
+
 ![pipeline_qcplink_tasks15-20_config_excerpt1](https://cloud.githubusercontent.com/assets/8364031/9573925/c4f464bc-4fc1-11e5-8cef-0b373e5a7ad7.png)
 
 **Note:** The values supplied to the keys in the working_files and preselected_cutoff dictionaries are supplied by the user via the PlinkUserInput.py file. Our extensions do not require any user input therefore, we shall not be adding any new key-value pairs to these (working_files and preselected_cutoff) dictionaries.
@@ -208,6 +210,7 @@ Save the extended `pipeline_qcplink_tasks15-20of20_config.py` file as **`pipelin
 
 
 ### **Phase3- Editing `pipeline_qcplink_tasks15-20of20_stages_config.py` (Pipeline stages config)**
+
 
 ![pipeline_qcplink_tasks15-20_config_excerpt3](https://cloud.githubusercontent.com/assets/8364031/9574467/8b328d20-4fc7-11e5-88a5-a20244299892.png)
 
