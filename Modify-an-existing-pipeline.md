@@ -87,48 +87,50 @@ qced_plink_pruned_bfiles = (os.path.join(witsGWAS_SCRIPTS_ROOT_DIR, SC.CURRENT_P
 Note: We are happy with this task occurring immediately after task20.1 hence no need for `@follows`
 
 ```python
-@transform("qcplink.RemoveXchrSNPs.Success",                      # Input prefix      = qcplink
-           suffix('.RemoveXchrSNPs.Success'),                     # Input suffix      = .RemoveXchrSNPs.Success
-           '.QcedPlinkPruneIn.Success')                           # Output suffix     = .QcedPlinkPruneIn.Success
+#Task20.2: qced_plink.{fam, bim, bed} -> qced_plink_pruned.prune.in                       # Goal of the task                                                                         
+
+@transform(remove_xchr_SNPs,                                                              # Input prefix      = qcplink                                                              
+           suffix('.RemoveXchrSNPs.Success'),                                             # Input suffix      = .RemoveXchrSNPs.Success                                              
+           '.QcedPlinkPruneIn.Success')                                                   # Output suffix     = .QcedPlinkPruneIn.Success
 ```
 
 **Third step:** Write out the main function that will do the actual work of the task
 
 ```python
-def prune_qced_plink_for_pca(inputs, outputs):                                            
-     """
-    Minimize computational complexity prior to carrying out PCA by pruning the SNPs; such that
-    no pair of SNPs within a 50-SNP sliding window (advanced by 5 SNPs each time) has an
-    r_squared value greater than 0.2
+def prune_qced_plink_for_pca(inputs, outputs):
+    """                                                                                                                                                                              
+    Minimize computational complexity prior to carrying out PCA by pruning the SNPs; such that                                                                                       
+    no pair of SNPs within a 50-SNP sliding window (advanced by 5 SNPs each time) has an                                                                                             
+    r_squared value greater than 0.2                                                                                                                                                 
     """
-        
-    flagFile = outputs                                                                              
-    print ("pruning the SNPs such that no pair of SNPs within a 50-SNP sliding window. \n" 
+
+    flagFile = outputs
+    print ("pruning the SNPs such that no pair of SNPs within a 50-SNP sliding window. \n"
     "(advanced by 5 SNPs each time) has an r_squared value greater than 0.2")
-    runStageCheck('prune_qced_plink_for_pca', flagFile, fully_qced_plink_bfiles)                             
+    runStageCheck('prune_qced_plink_for_pca', flagFile, fully_qced_plink_bfiles)
     print "Task 20.2 completed successfully \n"
 ```
 
 **End product from combining steps 1, 2 and 3:**
 
 ```python
-#Task20.2: qced_plink.{fam, bim, bed} -> qced_plink_pruned.prune.in                       # Goal of the task
+#Task20.2: qced_plink.{fam, bim, bed} -> qced_plink_pruned.prune.in                       # Goal of the task                                                                         
 
-@transform("qcplink.RemoveXchrSNPs.Success",                                              # Input prefix      = qcplink
-           suffix('.RemoveXchrSNPs.Success'),                                             # Input suffix      = .RemoveXchrSNPs.Success
-           '.QcedPlinkPruneIn.Success')                                                   # Output suffix     = .QcedPlinkPruneIn.Success
-           
-def prune_qced_plink_for_pca(inputs, outputs):                                            
-     """
-    Minimize computational complexity prior to carrying out PCA by pruning the SNPs; such that
-    no pair of SNPs within a 50-SNP sliding window (advanced by 5 SNPs each time) has an
-    r_squared value greater than 0.2
+@transform(remove_xchr_SNPs,                                                              # Input prefix      = qcplink                                                              
+           suffix('.RemoveXchrSNPs.Success'),                                             # Input suffix      = .RemoveXchrSNPs.Success                                              
+           '.QcedPlinkPruneIn.Success')                                                   # Output suffix     = .QcedPlinkPruneIn.Success                                            
+
+def prune_qced_plink_for_pca(inputs, outputs):
+    """                                                                                                                                                                              
+    Minimize computational complexity prior to carrying out PCA by pruning the SNPs; such that                                                                                       
+    no pair of SNPs within a 50-SNP sliding window (advanced by 5 SNPs each time) has an                                                                                             
+    r_squared value greater than 0.2                                                                                                                                                 
     """
-        
-    flagFile = outputs                                                                              
-    print ("pruning the SNPs such that no pair of SNPs within a 50-SNP sliding window. \n" 
+
+    flagFile = outputs
+    print ("pruning the SNPs such that no pair of SNPs within a 50-SNP sliding window. \n"
     "(advanced by 5 SNPs each time) has an r_squared value greater than 0.2")
-    runStageCheck('prune_qced_plink_for_pca', flagFile, fully_qced_plink_bfiles)                             
+    runStageCheck('prune_qced_plink_for_pca', flagFile, fully_qced_plink_bfiles)
     print "Task 20.2 completed successfully \n"
 ```
 
@@ -142,25 +144,25 @@ def prune_qced_plink_for_pca(inputs, outputs):
 **Appending task 2 of 3: Extract the .prune.in SNPs**
 
 ```python
-#Task20.3: qced_plink_pruned.prune.in -> qced_plink_pruned.{fam, bim, bed}                # Goal of the task
+#Task20.3: qced_plink_pruned.prune.in -> qced_plink_pruned.{fam, bim, bed}                # Goal of the task                                                                         
 
-@transform("qcplink.QcedPlinkPruneIn.Success",                                            # Input prefix      = qcplink
-           suffix('.QcedPlinkPruneIn.Success'),                                           # Input suffix      = .QcedPlinkPruneIn.Success
-           add_inputs("qced_plink_pruned.prune.in"),                                      # add_inputs        = qced_plink_pruned.prune.in
-           '.QcedPlinkPruned.Success')                                                    # Output suffix     = .QcedPlinkPruned.Success
+@transform(prune_qced_plink_for_pca,                                                      # Input prefix      = qcplink                                                              
+           suffix('.QcedPlinkPruneIn.Success'),                                           # Input suffix      = .QcedPlinkPruneIn.Success                                            
+           add_inputs("qced_plink_pruned.prune.in"),                                      # add_inputs        = qced_plink_pruned.prune.in                                           
+           '.QcedPlinkPruned.Success')                                                    # Output suffix     = .QcedPlinkPruned.Success                                             
 
-def extract_prunein_qcedplink_for_pca(inputs, outputs):                                            
-     """
-    Generate a subset of SNPs that are in approximate LD (Linkage disequilibrium) with each other
-    in preparation for running PCA
+def extract_prunein_qcedplink_for_pca(inputs, outputs):
+    """                                                                                                                                                                              
+    Generate a subset of SNPs that are in approximate LD (Linkage disequilibrium) with each other                                                                                    
+    in preparation for running PCA                                                                                                                                                   
     """
-    
-    prune_in_snps = inputs[1]                                                             # assigning qced_plink_pruned.prune.in to prune_in_snps
-                                                               
-    flagFile = outputs                                                                              
+
+    prune_in_snps = inputs[1]                                                             # assigning qced_plink_pruned.prune.in to prune_in_snps                                    
+
+    flagFile = outputs
     print ("Generating a subset of SNPs that are in approximate LD (Linkage disequilibrium) \n"
     " with each other in preparation for running PCA")
-    runStageCheck('extract_prunein_qcedplink_for_pca', flagFile, fully_qced_plink_bfiles, prune_in_snps)                             
+    runStageCheck('extract_prunein_qcedplink_for_pca', flagFile, fully_qced_plink_bfiles, prune_in_snps)
     print "Task 20.3 completed successfully \n"
 ```
 **Note:** Introducing additional inputs means that the inputs parameter in the main function 
@@ -169,23 +171,23 @@ def extract_prunein_qcedplink_for_pca(inputs, outputs):
 **Appending task 3 of 3: Run PCA on qced PLINK binaries**
 
 ```python
-#Task20.4: qced_plink_pruned.{fam, bim, bed} -> qced_plink_pruned.pca.evec                # Goal of the task
+#Task20.4: qced_plink_pruned.{fam, bim, bed} -> qced_plink_pruned.pca.evec                # Goal of the task                                                                         
 
-@transform("qcplink.QcedPlinkPruned.Success",                                             # Input prefix      = qcplink
-           suffix('.QcedPlinkPruned.Success'),                                            # Input suffix      = .QcedPlinkPruned.Success
-           '.QcedPlinkPrunedPCA.Success')                                                 # Output suffix     = .QcedPlinkPrunedPCA.Success
+@transform(extract_prunein_qcedplink_for_pca,                                             # Input prefix      = qcplink                                                              
+           suffix('.QcedPlinkPruned.Success'),                                            # Input suffix      = .QcedPlinkPruned.Success                                             
+           '.QcedPlinkPrunedPCA.Success')                                                 # Output suffix     = .QcedPlinkPrunedPCA.Success                                          
 
 def do_pca_on_pruned_qcedplink(inputs, outputs):
-                                            
+
+    """                                                                                                                                                                              
+    Run PCA on qced_plink_pruned.{fam, bim, bed} to determine whether the cases and                                                                                                  
+    controls are from similar populations.                                                                                                                                           
     """
-    Run PCA on qced_plink_pruned.{fam, bim, bed} to determine whether the cases and 
-    controls are from similar populations.
-    """
-                                                                   
-    flagFile = outputs 
+
+    flagFile = outputs
     print ("Run PCA on qced_plink_pruned.{fam, bim, bed} to determine whether the cases and \n"
     " controls are from similar populations")
-    runStageCheck('do_pca_on_pruned_qcedplink', flagFile)                             
+    runStageCheck('do_pca_on_pruned_qcedplink', flagFile)
     print "Task 20.4 completed successfully \n"
 ```
 
@@ -224,16 +226,16 @@ Save the extended `pipeline_qcplink_tasks15-20of20_config.py` file as **`pipelin
 
 ```python
 'prune_qced_plink_for_pca': {
-			'command': plink + " --bfile %fully_qced_plink_bfiles --indep-pairwise 50 5 0.2 --out qced_plink_pruned"
-		},
+                        'command': plink + " --bfile %fully_qced_plink_bfiles --indep-pairwise 50 5 0.2 --out qced_plink_pruned"
+                },
 ```
 
 **Command for the: `extract_prunein_qcedplink_for_pca` task**
 
 ```python
 'extract_prunein_qcedplink_for_pca': {
-			'command': plink + " --bfile %fully_qced_plink_bfiles --extract %prune_in_snps --make-bed --out qced_plink_pruned"
-		},
+                        'command': plink + " --bfile %fully_qced_plink_bfiles --extract %prune_in_snps --make-bed --out qced_plink_pruned"
+                },
 ```
 
 
@@ -241,81 +243,80 @@ Save the extended `pipeline_qcplink_tasks15-20of20_config.py` file as **`pipelin
 
 ```python
 'do_pca_on_pruned_qcedplink': {
-			'command': "bash ../../witsGWAS/runpca.sh qced_plink_pruned"
-		},
+                        'command': "bash ../../runpca.sh qced_plink_pruned"
+                },
 ```
 
 **End product after  adding all three commands**
 
 ```python
 if I.sexinfo_available:
-	stages = {
-		'find_SNPs_extreme_diff_miss': {
-			"command": perl + " ../../select_diffmiss_qcplink.pl %cut_diff_miss"
-		},
-		'find_SNPs_extreme_HWE_deviations': {
-			'command': plink1 + " --bfile %sample_qced_plink_bfiles --hardy --out clean_inds_qcplink_hwe"
-		},
-		'find_unaffected_for_HWE_plot': {
-			'command': "head -1 clean_inds_qcplink_hwe.hwe > clean_inds_qcplink_hweu.hwe | grep 'UNAFF' clean_inds_qcplink_hwe.hwe >> clean_inds_qcplink_hweu.hwe"
-		},
-		'generate_hwe_plot': {
-			'command': "Rscript ../../hwe_plot_qcplink.R"
-		},
-		'remove_SNPs_failing_Qc': {
-			'command': plink + " --bfile %sample_qced_plink_bfiles --maf %cut_maf --geno %cut_geno --exclude %fail_diffmiss --hwe %cut_hwe --make-bed --out clean_qcplink
-"
-		},
-		'find_xchr_SNPs': {
-			'command': plink + " --bfile %SNP_qced_plink_bfiles --chr 23 --make-bed --out xsnps"
-		},
-		'remove_xchr_SNPs': {
-			'command': plink + " --bfile %SNP_qced_plink_bfiles --exclude %x_SNPs_bim --make-bed --out qced_plink"
-		},
-		'prune_qced_plink_for_pca': {
-			'command': plink + " --bfile %fully_qced_plink_bfiles --indep-pairwise 50 5 0.2 --out qced_plink_pruned"
-		},
-		'extract_prunein_qcedplink_for_pca': {
-			'command': plink + " --bfile %fully_qced_plink_bfiles --extract %prune_in_snps --make-bed --out qced_plink_pruned"
-		},
-		'do_pca_on_pruned_qcedplink': {
-			'command': "bash ../../witsGWAS/runpca.sh qced_plink_pruned"
-		},
-	}
+        stages = {
+                'find_SNPs_extreme_diff_miss': {
+                        "command": perl + " ../../select_diffmiss_qcplink.pl %cut_diff_miss"
+                },
+                'find_SNPs_extreme_HWE_deviations': {
+                        'command': plink + " --bfile %sample_qced_plink_bfiles --hardy --out clean_inds_qcplink_hwe"
+                },
+                'find_unaffected_for_HWE_plot': {
+                        'command': "head -1 clean_inds_qcplink_hwe.hwe > clean_inds_qcplink_hweu.hwe | grep 'UNAFF' clean_inds_qcplink_hwe.hwe >> clean_inds_qcplink_hweu.hwe"
+                },
+                'generate_hwe_plot': {
+                        'command': "Rscript ../../hwe_plot_qcplink.R"
+                },
+                'remove_SNPs_failing_Qc': {
+                        'command': plink + " --bfile %sample_qced_plink_bfiles --maf %cut_maf --geno %cut_geno --exclude %fail_diffmiss --hwe %cut_hwe --make-bed --out clean_qcplink"
+                },
+                'find_xchr_SNPs': {
+                        'command': plink + " --bfile %SNP_qced_plink_bfiles --chr 23 --make-bed --out xsnps"
+                },
+                'remove_xchr_SNPs': {
+                        'command': plink + " --bfile %SNP_qced_plink_bfiles --exclude %x_SNPs_bim --make-bed --out qced_plink"
+                },
+                'prune_qced_plink_for_pca': {
+                        'command': plink + " --bfile %fully_qced_plink_bfiles --indep-pairwise 50 5 0.2 --out qced_plink_pruned"
+                },
+                'extract_prunein_qcedplink_for_pca': {
+                        'command': plink + " --bfile %fully_qced_plink_bfiles --extract %prune_in_snps --make-bed --out qced_plink_pruned"
+                },
+                'do_pca_on_pruned_qcedplink': {
+                        'command': "bash ../../runpca.sh qced_plink_pruned"
+                },
+            }
 	
 else:
-	stages = {
-		'find_SNPs_extreme_diff_miss': {
-			"command": perl + " ../../select_diffmiss_qcplink.pl %cut_diff_miss"
-		},
-		'find_SNPs_extreme_HWE_deviations': {
-			'command': plink1 + " --noweb --bfile %sample_qced_plink_bfiles --allow-no-sex --hardy --out clean_inds_qcplink_hwe"
-		},
-		'find_unaffected_for_HWE_plot': {
-			'command': "head -1 clean_inds_qcplink_hwe.hwe > clean_inds_qcplink_hweu.hwe | grep 'UNAFF' clean_inds_qcplink_hwe.hwe >> clean_inds_qcplink_hweu.hwe"
-		},
-		'generate_hwe_plot': {
-			'command': "Rscript ../../hwe_plot_qcplink.R"
-		},
-		'remove_SNPs_failing_Qc': {
-			'command': plink + " --noweb --bfile %sample_qced_plink_bfiles --allow-no-sex --maf %cut_maf --geno %cut_geno --exclude %fail_diffmiss --hwe %cut_hwe --make-bed --out clean_qcplink"
-		},
-		'find_xchr_SNPs': {
-			'command': " touch xsnps.bim | echo no sex info available hence cannot remove xchr snps from  %SNP_qced_plink_bfiles "
-		},
-		'remove_xchr_SNPs': {
-			'command': plink + " --noweb --bfile %SNP_qced_plink_bfiles --allow-no-sex --exclude %x_SNPs_bim --make-bed --out qced_plink"
-		},
-		'prune_qced_plink_for_pca': {
-			'command': plink + " --bfile %fully_qced_plink_bfiles --allow-no-sex --indep-pairwise 50 5 0.2 --out qced_plink_pruned"
-		},
-		'extract_prunein_qcedplink_for_pca': {
-			'command': plink + " --bfile %fully_qced_plink_bfiles --allow-no-sex --extract %prune_in_snps --make-bed --out qced_plink_pruned"
-		},
-		'do_pca_on_pruned_qcedplink': {
-			'command': "bash ../../witsGWAS/runpca.sh qced_plink_pruned"
-		},
-	}
+        stages = {
+                'find_SNPs_extreme_diff_miss': {
+                        "command": perl + " ../../select_diffmiss_qcplink.pl %cut_diff_miss"
+                },
+                'find_SNPs_extreme_HWE_deviations': {
+                        'command': plink1 + " --noweb --bfile %sample_qced_plink_bfiles --allow-no-sex --hardy --out clean_inds_qcplink_hwe"
+                },
+                'find_unaffected_for_HWE_plot': {
+                        'command': "head -1 clean_inds_qcplink_hwe.hwe > clean_inds_qcplink_hweu.hwe | grep 'UNAFF' clean_inds_qcplink_hwe.hwe >> clean_inds_qcplink_hweu.hwe"
+                },
+                'generate_hwe_plot': {
+                        'command': "Rscript ../../hwe_plot_qcplink.R"
+                },
+                'remove_SNPs_failing_Qc': {
+                        'command': plink1 + " --noweb --bfile %sample_qced_plink_bfiles --allow-no-sex --maf %cut_maf --geno %cut_geno --exclude %fail_diffmiss --hwe %cut_hwe --make-bed --out clean_qcplink"
+                },
+                'find_xchr_SNPs': {
+                        'command': "touch xsnps.bim | echo no sex info available hence no x chromosome to find in %SNP_qced_plink_bfiles"
+                },
+                'remove_xchr_SNPs': {
+                        'command': plink + " --bfile %SNP_qced_plink_bfiles --exclude %x_SNPs_bim --make-bed --out qced_plink"
+                },
+                'prune_qced_plink_for_pca': {
+                        'command': plink + " --bfile %fully_qced_plink_bfiles --allow-no-sex --indep-pairwise 50 5 0.2 --out qced_plink_pruned"
+                },
+                'extract_prunein_qcedplink_for_pca': {
+                        'command': plink + " --bfile %fully_qced_plink_bfiles --allow-no-sex --extract %prune_in_snps --make-bed --out qced_plink_pruned"
+                },
+                'do_pca_on_pruned_qcedplink': {
+                        'command': "bash ../../runpca.sh qced_plink_pruned"
+                },
+            }
 ```
 
 **Saving**
