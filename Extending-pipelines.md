@@ -165,7 +165,7 @@ def extract_prunein_qcedplink_for_pca(inputs, outputs):
 **Note:** Introducing additional inputs means that the inputs parameter in the main function 
 `extract_prunein_qcedplink_for_pca` is now a list: i.e. [`qcplink.QcedPlinkPruneIn.Success, qced_plink_pruned.prune.in`]
 
-**Appending task 3 of 3: Extract the .prune.in SNPs**
+**Appending task 3 of 3: Run PCA on qced PLINK binaries**
 
 ```python
 #Task20.4: qced_plink_pruned.{fam, bim, bed} -> qced_plink_pruned.pca.evec                # Goal of the task
