@@ -24,7 +24,7 @@ This guide will focus on extending the `pipeline_qcplink_tasks15-20of20.py` sub 
 
 1. Prunning the `qced_plink.{fam, bim, bed}` files to remain with a single SNP per LD (linkage disequilibrium) block
 2. Extract the `.prune.in` SNPs
-3. Run RCA
+3. Run PCA
 
 **Understanding Ruffus pipeline tasks**
 
@@ -37,7 +37,7 @@ This symbolizes the idea that file_a will be used to generate file_b
 
 2. Ruffus decorators chain together the tasks in the pipeline and outline the order in which tasks should be carried out. 
  * The @transform decorator takes the **Output(s)** from a previous task and plugs them in as **Input(s)** for the next, thereby linking the two tasks together. 
- * The @follows decorator specifies task dependency e.g. instead of executing task5 after task4, @follows can be invoked to ensure that task5 will run after task3.
+ * The @follows decorator specifies task dependency e.g. instead of executing task5 after task4, @follows can be invoked to ensure that task5 will run immediately after task3.
 
 3. The main function (a regular python function) parses the inputs and outputs received from the @transform decorator, assigning the .Success file to the flagFile variable and other input and/or output values to their respective variables. Finally the main function name and the input and output variables required by the main function are passed to runStageCheck as parameters.
 
@@ -53,6 +53,12 @@ See [Ruffus manual](http://www.ruffus.org.uk/tutorials/new_tutorial/introduction
 
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt2](https://cloud.githubusercontent.com/assets/8364031/9567221/215ee92e-4f23-11e5-87ae-c391e6b5249a.png)
 
+<< **_Adding a new variable called fully_qced_plink_bfiles_** >>
+
+```bash
+# path to plink binary files resulting from PLINK QC
+fully_qced_plink_bfiles = (os.path.join(witsGWAS_SCRIPTS_ROOT_DIR, SC.CURRENT_PROJECT_DIR) + "qced_plink")
+```
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt3](https://cloud.githubusercontent.com/assets/8364031/9567273/c2a4af84-4f24-11e5-95fe-7e36c325696c.png)
 
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt4](https://cloud.githubusercontent.com/assets/8364031/9567909/5097b74e-4f3b-11e5-92be-c6fd3a1abb53.png)
@@ -63,4 +69,68 @@ See [Ruffus manual](http://www.ruffus.org.uk/tutorials/new_tutorial/introduction
 
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt7](https://cloud.githubusercontent.com/assets/8364031/9568091/68df9d44-4f40-11e5-997e-9c914730b8c6.png)
 
-**Adding the new tasks**
+<< **_Adding the three new tasks (Prunning, extraction and PCA) to the pipeline_** >>
+
+**Prunning task**
+
+**First step:** Write out the goal of the task
+
+```python
+#Task20.2: qced_plink.{fam, bim, bed} -> qced_plink_pruned.prune.in                       # Goal of the task
+```
+**Second step:** Chain/link the new task to the previous task
+
+Note: We are happy with this task occurring immediately after task20.1 hence no need for `@follows`
+
+```python
+@transform("qcplink.RemoveXchrSNPs.Success",                      # Input prefix      = qcplink
+           suffix('.RemoveXchrSNPs.Success'),                     # Input suffix      = .RemoveXchrSNPs.Success
+           '.QcedPlinkPruneIn.Success')                           # Output suffix     = .QcedPlinkPruneIn.Success
+```
+
+**Third step:** Write out the main function that will do the actual work of the task
+
+```python
+def prune_qced_plink_for_pca(inputs, outputs):                                            
+     """
+    Minimize computational complexity prior to carrying out PCA by pruning the SNPs; such that
+    no pair of SNPs within a 50-SNP sliding window (advanced by 5 SNPs each time) has an
+    r_squared value greater than 0.2
+    """
+        
+    flagFile = outputs                                                                              
+    print ("pruning the SNPs such that no pair of SNPs within a 50-SNP sliding window. \n" 
+    "(advanced by 5 SNPs each time) has an r_squared value greater than 0.2")
+    runStageCheck('prune_qced_plink_for_pca', flagFile, fully_qced_plink_bfiles)                             
+    print "Task 20.2 completed successfully \n"
+```
+
+**End product from combining steps 1, 2 and 3:**
+
+```python
+#Task20.2: qced_plink.{fam, bim, bed} -> qced_plink_pruned.prune.in                       # Goal of the task
+
+@transform("qcplink.RemoveXchrSNPs.Success",                                              # Input prefix      = qcplink
+           suffix('.RemoveXchrSNPs.Success'),                                             # Input suffix      = .RemoveXchrSNPs.Success
+           '.QcedPlinkPruneIn.Success')                                                   # Output suffix     = .QcedPlinkPruneIn.Success
+           
+def prune_qced_plink_for_pca(inputs, outputs):                                            
+     """
+    Minimize computational complexity prior to carrying out PCA by pruning the SNPs; such that
+    no pair of SNPs within a 50-SNP sliding window (advanced by 5 SNPs each time) has an
+    r_squared value greater than 0.2
+    """
+        
+    flagFile = outputs                                                                              
+    print ("pruning the SNPs such that no pair of SNPs within a 50-SNP sliding window. \n" 
+    "(advanced by 5 SNPs each time) has an r_squared value greater than 0.2")
+    runStageCheck('prune_qced_plink_for_pca', flagFile, fully_qced_plink_bfiles)                             
+    print "Task 20.2 completed successfully \n"
+```
+
+**Key points:**
+
+1. Each task is referred to by its main function name hence the task created above will be called `prune_qced_plink_for_pca`
+2. The command that the main function carries out will be specified in the file: `pipeline_qcplink_tasks15-20of20_stages_config.py` 
+3. By invoking runStageCheck, the command corresponding to the `prune_qced_plink_for_pca` task in `pipeline_qcplink_tasks15-20of20_stages_config.py` will receive the variables: `flagFile` and `fully_qced_plink_bfiles` as its inputs.
+4. Global variables e.g. `fully_qced_plink_bfiles` need NOT be passed through the main function as parameters for them to be used in runStageCheck
