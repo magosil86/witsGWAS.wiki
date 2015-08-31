@@ -25,6 +25,7 @@ This guide will focus on extending the `pipeline_qcplink_tasks15-20of20.py` sub 
 1. Prunning the `qced_plink.{fam, bim, bed}` files to remain with a single SNP per LD (linkage disequilibrium) block
 2. Extract the `.prune.in` SNPs
 3. Run PCA
+4. Determine significant pcs with twstats
 
 **Understanding Ruffus pipeline tasks**
 
@@ -73,9 +74,9 @@ qced_plink_pruned_bfiles = (os.path.join(witsGWAS_SCRIPTS_ROOT_DIR, SC.CURRENT_P
 
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt7](https://cloud.githubusercontent.com/assets/8364031/9568091/68df9d44-4f40-11e5-997e-9c914730b8c6.png)
 
-<< **_Adding the three new tasks (Prunning, extraction and PCA) to the pipeline_** >>
+<< **_Adding the four new tasks (Prunning, extraction and PCA) to the pipeline_** >>
 
-**Appending task 1 of 3: Prunning**
+**Appending task 1 of 4: Prunning**
 
 **First step:** Write out the goal of the task
 
@@ -87,11 +88,9 @@ qced_plink_pruned_bfiles = (os.path.join(witsGWAS_SCRIPTS_ROOT_DIR, SC.CURRENT_P
 Note: We are happy with this task occurring immediately after task20.1 hence no need for `@follows`
 
 ```python
-#Task20.2: qced_plink.{fam, bim, bed} -> qced_plink_pruned.prune.in                       # Goal of the task                                                                         
-
 @transform(remove_xchr_SNPs,                                                              # Input prefix      = qcplink                                                              
            suffix('.RemoveXchrSNPs.Success'),                                             # Input suffix      = .RemoveXchrSNPs.Success                                              
-           '.QcedPlinkPruneIn.Success')                                                   # Output suffix     = .QcedPlinkPruneIn.Success
+           '.QcedPlinkPruneIn.Success')                                                   # Output suffix     = .QcedPlinkPruneIn.Success                                            
 ```
 
 **Third step:** Write out the main function that will do the actual work of the task
@@ -141,7 +140,7 @@ def prune_qced_plink_for_pca(inputs, outputs):
 3. By invoking runStageCheck, the command corresponding to the `prune_qced_plink_for_pca` task in `pipeline_qcplink_tasks15-20of20_stages_config.py` will receive the variables: `flagFile` and `fully_qced_plink_bfiles` as its inputs.
 4. Global variables e.g. `fully_qced_plink_bfiles` need NOT be passed through the main function as parameters for them to be used in runStageCheck
 
-**Appending task 2 of 3: Extract the .prune.in SNPs**
+**Appending task 2 of 4: Extract the .prune.in SNPs**
 
 ```python
 #Task20.3: qced_plink_pruned.prune.in -> qced_plink_pruned.{fam, bim, bed}                # Goal of the task                                                                         
@@ -168,7 +167,7 @@ def extract_prunein_qcedplink_for_pca(inputs, outputs):
 **Note:** Introducing additional inputs means that the inputs parameter in the main function 
 `extract_prunein_qcedplink_for_pca` is now a list: i.e. [`qcplink.QcedPlinkPruneIn.Success, qced_plink_pruned.prune.in`]
 
-**Appending task 3 of 3: Run PCA on qced PLINK binaries**
+**Appending task 3 of 4: Run PCA on qced PLINK binaries**
 
 ```python
 #Task20.4: qced_plink_pruned.{fam, bim, bed} -> qced_plink_pruned.pca.evec                # Goal of the task                                                                         
@@ -191,6 +190,31 @@ def do_pca_on_pruned_qcedplink(inputs, outputs):
     print "Task 20.4 completed successfully \n"
 ```
 
+**Appending task 4 of 4: Determine significant pcs with twstats**
+
+```python
+#Task20.5: qced_plink_pruned.pca.eval -> qced_plink_pruned.tw                             # Goal of the task
+
+@transform(do_pca_on_pruned_qcedplink,                                                    # Input prefix      = qcplink                                                              
+           suffix('.QcedPlinkPrunedPCA.Success'),                                         # Input suffix      = .QcedPlinkPrunedPCA.Success
+           add_inputs("qced_plink_pruned.pca.eval"),                                      # add inputs        =  qced_plink_pruned.pca.eval                                          
+           '.QcedPlinkPCATwstats.Success')                                                # Output suffix     = .QcedPlinkPCATwstats.Success
+           
+def do_twstats_on_pca_results(inputs, outputs):
+
+    """                                                                                                                                                                              
+    Which eigenvectors are significant?.
+    Used twstats to assess if there is significant structure in each PC.                                                                                                  
+    """
+    
+    qcedplink_pca_eval = inputs[1]
+
+    flagFile = outputs
+    print "Using twstats to assess if there is significant structure in each PC"
+    runStageCheck('do_twstats_on_pca_results', flagFile, qcedplink_pca_eval)
+    print "Task 20.5 completed successfully \n"
+```
+
 
 **Saving**
 
@@ -204,7 +228,7 @@ Save the extended `pipeline_qcplink_tasks15-20of20.py` file as **`pipeline_qcpli
 **Note:** The values supplied to the keys in the working_files and preselected_cutoff dictionaries are supplied by the user via the PlinkUserInput.py file. Our extensions do not require any user input therefore, we shall not be adding any new key-value pairs to these (working_files and preselected_cutoff) dictionaries.
 
 
-![pipeline_qcplink_tasks15-20_config_excerpt2](https://cloud.githubusercontent.com/assets/8364031/9574243/34d461c6-4fc5-11e5-9e5e-3f88113c17e2.png)
+![pipeline_qcplink_tasks15-20_config_excerpt2](https://cloud.githubusercontent.com/assets/8364031/9591971/a83c4974-503f-11e5-8f69-9ab30cf17fd8.png)
 
 **Saving**
 
@@ -218,7 +242,7 @@ Save the extended `pipeline_qcplink_tasks15-20of20_config.py` file as **`pipelin
 
 ![pipeline_qcplink_tasks15-20_config_excerpt4](https://cloud.githubusercontent.com/assets/8364031/9574475/a09b3f0e-4fc7-11e5-8b22-632d2abcc453.png)
 
-<< **_Adding the commands for the three new tasks to `pipeline_qcplink_tasks15-20of20_stages_config.py`_** >>
+<< **_Adding the commands for the four new tasks to `pipeline_qcplink_tasks15-20of20_stages_config.py`_** >>
 
 ![pipeline_qcplink_tasks15-20_config_excerpt5](https://cloud.githubusercontent.com/assets/8364031/9574795/77afc54e-4fca-11e5-84ea-e72eff7735aa.png)
 
@@ -247,7 +271,15 @@ Save the extended `pipeline_qcplink_tasks15-20of20_config.py` file as **`pipelin
                 },
 ```
 
-**End product after  adding all three commands**
+**Command for the: `do_twstats_on_pca_results` task**
+
+```python
+'do_twstats_on_pca_results': {
+                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval"
+                },
+```
+
+**End product after adding all four commands**
 
 ```python
 if I.sexinfo_available:
@@ -282,6 +314,9 @@ if I.sexinfo_available:
                 'do_pca_on_pruned_qcedplink': {
                         'command': "bash ../../runpca.sh qced_plink_pruned"
                 },
+                'do_twstats_on_pca_results': {
+                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval"
+                },
             }
 	
 else:
@@ -315,6 +350,9 @@ else:
                 },
                 'do_pca_on_pruned_qcedplink': {
                         'command': "bash ../../runpca.sh qced_plink_pruned"
+                },
+                'do_twstats_on_pca_results': {
+                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval"
                 },
             }
 ```
