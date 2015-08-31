@@ -202,6 +202,11 @@ Save the extended `pipeline_qcplink_tasks15-20of20.py` file as **`pipeline_qcpli
 
 ![pipeline_qcplink_tasks15-20_config_excerpt2](https://cloud.githubusercontent.com/assets/8364031/9574243/34d461c6-4fc5-11e5-9e5e-3f88113c17e2.png)
 
+**Saving**
+
+Save the extended `pipeline_qcplink_tasks15-20of20_config.py` file as **`pipeline_qcplink_tasks15-20of20_config_extended.py`**
+
+
 ### **Phase3- Editing `pipeline_qcplink_tasks15-20of20_stages_config.py` (Pipeline stages config)**
 
 ![pipeline_qcplink_tasks15-20_config_excerpt3](https://cloud.githubusercontent.com/assets/8364031/9574467/8b328d20-4fc7-11e5-88a5-a20244299892.png)
@@ -309,3 +314,7 @@ else:
 		},
 	}
 ```
+
+**Saving**
+
+Save the extended `pipeline_qcplink_tasks15-20of20_stages_config.py` file as **`pipeline_qcplink_tasks15-20of20_stages_config_extended.py`**
