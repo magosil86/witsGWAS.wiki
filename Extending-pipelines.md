@@ -47,7 +47,7 @@ See [Ruffus manual](http://www.ruffus.org.uk/tutorials/new_tutorial/introduction
 
 **Keypoint:** Ruffus pipelines are modularized hence each task will only have one main function.
 
-### **Phase1- Editing the `pipeline_qcplink_tasks15-20of20.py` (Ruffus pipeline)**
+### **Phase1- Editing `pipeline_qcplink_tasks15-20of20.py` (Ruffus pipeline)**
 
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt1](https://cloud.githubusercontent.com/assets/8364031/9567168/7ba49ce6-4f21-11e5-981d-32a3236eb28a.png)
 
@@ -193,7 +193,7 @@ def do_pca_on_pruned_qcedplink(inputs, outputs):
 
 Save the extended `pipeline_qcplink_tasks15-20of20.py` file as **`pipeline_qcplink_tasks15-20of20_extended.py`**
 
-### **Phase2- Editing the `pipeline_qcplink_tasks15-20of20_config.py` (Pipeline config)**
+### **Phase2- Editing `pipeline_qcplink_tasks15-20of20_config.py` (Pipeline config)**
 
 ![pipeline_qcplink_tasks15-20_config_excerpt1](https://cloud.githubusercontent.com/assets/8364031/9573925/c4f464bc-4fc1-11e5-8cef-0b373e5a7ad7.png)
 
