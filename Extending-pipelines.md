@@ -184,7 +184,7 @@ def do_pca_on_pruned_qcedplink(inputs, outputs):
     flagFile = outputs 
     print ("Run PCA on qced_plink_pruned.{fam, bim, bed} to determine whether the cases and \n"
     " controls are from similar populations")
-    runStageCheck('do_pca_on_pruned_qcedplink', flagFile, qced_plink_pruned_bfiles)                             
+    runStageCheck('do_pca_on_pruned_qcedplink', flagFile)                             
     print "Task 20.4 completed successfully \n"
 ```
 
@@ -202,3 +202,110 @@ Save the extended `pipeline_qcplink_tasks15-20of20.py` file as **`pipeline_qcpli
 
 ![pipeline_qcplink_tasks15-20_config_excerpt2](https://cloud.githubusercontent.com/assets/8364031/9574243/34d461c6-4fc5-11e5-9e5e-3f88113c17e2.png)
 
+### **Phase3- Editing `pipeline_qcplink_tasks15-20of20_stages_config.py` (Pipeline stages config)**
+
+![pipeline_qcplink_tasks15-20_config_excerpt3](https://cloud.githubusercontent.com/assets/8364031/9574467/8b328d20-4fc7-11e5-88a5-a20244299892.png)
+
+![pipeline_qcplink_tasks15-20_config_excerpt4](https://cloud.githubusercontent.com/assets/8364031/9574475/a09b3f0e-4fc7-11e5-8b22-632d2abcc453.png)
+
+<< **_Adding the commands for the three new tasks to `pipeline_qcplink_tasks15-20of20_stages_config.py`_** >>
+
+![pipeline_qcplink_tasks15-20_config_excerpt5](https://cloud.githubusercontent.com/assets/8364031/9574795/77afc54e-4fca-11e5-84ea-e72eff7735aa.png)
+
+**Command for the: `prune_qced_plink_for_pca` task**
+
+```python
+'prune_qced_plink_for_pca': {
+			'command': plink + " --bfile %fully_qced_plink_bfiles --indep-pairwise 50 5 0.2 --out qced_plink_pruned"
+		},
+```
+
+**Command for the: `extract_prunein_qcedplink_for_pca` task**
+
+```python
+'extract_prunein_qcedplink_for_pca': {
+			'command': plink + " --bfile %fully_qced_plink_bfiles --extract %prune_in_snps --make-bed --out qced_plink_pruned"
+		},
+```
+
+
+**Command for the: `do_pca_on_pruned_qcedplink` task**
+
+```python
+'do_pca_on_pruned_qcedplink': {
+			'command': "bash ../../witsGWAS/runpca.sh qced_plink_pruned"
+		},
+```
+
+**End product after  adding all three commands**
+
+```python
+if I.sexinfo_available:
+	stages = {
+		'find_SNPs_extreme_diff_miss': {
+			"command": perl + " ../../select_diffmiss_qcplink.pl %cut_diff_miss"
+		},
+		'find_SNPs_extreme_HWE_deviations': {
+			'command': plink1 + " --bfile %sample_qced_plink_bfiles --hardy --out clean_inds_qcplink_hwe"
+		},
+		'find_unaffected_for_HWE_plot': {
+			'command': "head -1 clean_inds_qcplink_hwe.hwe > clean_inds_qcplink_hweu.hwe | grep 'UNAFF' clean_inds_qcplink_hwe.hwe >> clean_inds_qcplink_hweu.hwe"
+		},
+		'generate_hwe_plot': {
+			'command': "Rscript ../../hwe_plot_qcplink.R"
+		},
+		'remove_SNPs_failing_Qc': {
+			'command': plink + " --bfile %sample_qced_plink_bfiles --maf %cut_maf --geno %cut_geno --exclude %fail_diffmiss --hwe %cut_hwe --make-bed --out clean_qcplink
+"
+		},
+		'find_xchr_SNPs': {
+			'command': plink + " --bfile %SNP_qced_plink_bfiles --chr 23 --make-bed --out xsnps"
+		},
+		'remove_xchr_SNPs': {
+			'command': plink + " --bfile %SNP_qced_plink_bfiles --exclude %x_SNPs_bim --make-bed --out qced_plink"
+		},
+		'prune_qced_plink_for_pca': {
+			'command': plink + " --bfile %fully_qced_plink_bfiles --indep-pairwise 50 5 0.2 --out qced_plink_pruned"
+		},
+		'extract_prunein_qcedplink_for_pca': {
+			'command': plink + " --bfile %fully_qced_plink_bfiles --extract %prune_in_snps --make-bed --out qced_plink_pruned"
+		},
+		'do_pca_on_pruned_qcedplink': {
+			'command': "bash ../../witsGWAS/runpca.sh qced_plink_pruned"
+		},
+	}
+	
+else:
+	stages = {
+		'find_SNPs_extreme_diff_miss': {
+			"command": perl + " ../../select_diffmiss_qcplink.pl %cut_diff_miss"
+		},
+		'find_SNPs_extreme_HWE_deviations': {
+			'command': plink1 + " --noweb --bfile %sample_qced_plink_bfiles --allow-no-sex --hardy --out clean_inds_qcplink_hwe"
+		},
+		'find_unaffected_for_HWE_plot': {
+			'command': "head -1 clean_inds_qcplink_hwe.hwe > clean_inds_qcplink_hweu.hwe | grep 'UNAFF' clean_inds_qcplink_hwe.hwe >> clean_inds_qcplink_hweu.hwe"
+		},
+		'generate_hwe_plot': {
+			'command': "Rscript ../../hwe_plot_qcplink.R"
+		},
+		'remove_SNPs_failing_Qc': {
+			'command': plink + " --noweb --bfile %sample_qced_plink_bfiles --allow-no-sex --maf %cut_maf --geno %cut_geno --exclude %fail_diffmiss --hwe %cut_hwe --make-bed --out clean_qcplink"
+		},
+		'find_xchr_SNPs': {
+			'command': " touch xsnps.bim | echo no sex info available hence cannot remove xchr snps from  %SNP_qced_plink_bfiles "
+		},
+		'remove_xchr_SNPs': {
+			'command': plink + " --noweb --bfile %SNP_qced_plink_bfiles --allow-no-sex --exclude %x_SNPs_bim --make-bed --out qced_plink"
+		},
+		'prune_qced_plink_for_pca': {
+			'command': plink + " --bfile %fully_qced_plink_bfiles --allow-no-sex --indep-pairwise 50 5 0.2 --out qced_plink_pruned"
+		},
+		'extract_prunein_qcedplink_for_pca': {
+			'command': plink + " --bfile %fully_qced_plink_bfiles --allow-no-sex --extract %prune_in_snps --make-bed --out qced_plink_pruned"
+		},
+		'do_pca_on_pruned_qcedplink': {
+			'command': "bash ../../witsGWAS/runpca.sh qced_plink_pruned"
+		},
+	}
+```
