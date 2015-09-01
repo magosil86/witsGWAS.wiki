@@ -193,11 +193,11 @@ def do_pca_on_pruned_qcedplink(inputs, outputs):
 **Appending task 4 of 4: Determine significant pcs with twstats**
 
 ```python
-#Task20.5: qced_plink_pruned.pca.eval -> qced_plink_pruned.tw                             # Goal of the task
+#Task20.5: qced_plink_pruned.eval -> qced_plink_pruned.tw                                 # Goal of the task
 
 @transform(do_pca_on_pruned_qcedplink,                                                    # Input prefix      = qcplink                                                              
            suffix('.QcedPlinkPrunedPCA.Success'),                                         # Input suffix      = .QcedPlinkPrunedPCA.Success
-           add_inputs("qced_plink_pruned.pca.eval"),                                      # add inputs        =  qced_plink_pruned.pca.eval                                          
+           add_inputs("qced_plink_pruned.eval"),                                          # add inputs        =  qced_plink_pruned.pca.eval                                          
            '.QcedPlinkPCATwstats.Success')                                                # Output suffix     = .QcedPlinkPCATwstats.Success
            
 def do_twstats_on_pca_results(inputs, outputs):
@@ -275,7 +275,7 @@ Save the extended `pipeline_qcplink_tasks15-20of20_config.py` file as **`pipelin
 
 ```python
 'do_twstats_on_pca_results': {
-                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval"
+                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval -o qcedplink_pca.tw"
                 },
 ```
 
@@ -315,7 +315,7 @@ if I.sexinfo_available:
                         'command': "bash ../../runpca.sh qced_plink_pruned"
                 },
                 'do_twstats_on_pca_results': {
-                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval"
+                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval -o qcedplink_pca.tw"
                 },
             }
 	
@@ -352,7 +352,7 @@ else:
                         'command': "bash ../../runpca.sh qced_plink_pruned"
                 },
                 'do_twstats_on_pca_results': {
-                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval"
+                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval -o qcedplink_pca.tw"
                 },
             }
 ```
