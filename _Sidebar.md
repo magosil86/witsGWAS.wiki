@@ -30,7 +30,7 @@
 
 **Getting help**
 
-* [[FAQ]]
+* [[witsGWAS FAQ]]
 * [[Further reading]]
 
 
