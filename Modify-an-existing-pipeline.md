@@ -275,7 +275,7 @@ Save the extended `pipeline_qcplink_tasks15-20of20_config.py` file as **`pipelin
 
 ```python
 'do_twstats_on_pca_results': {
-                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval -o qcedplink_pca.tw"
+                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval -o qcedplink_pca.tw | echo 'twstats run on pca results of qced plink bfiles'"
                 },
 ```
 
@@ -315,7 +315,7 @@ if I.sexinfo_available:
                         'command': "bash ../../runpca.sh qced_plink_pruned"
                 },
                 'do_twstats_on_pca_results': {
-                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval -o qcedplink_pca.tw"
+                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval -o qcedplink_pca.tw | echo 'twstats run on pca results of qced plink bfiles'"
                 },
             }
 	
@@ -352,7 +352,7 @@ else:
                         'command': "bash ../../runpca.sh qced_plink_pruned"
                 },
                 'do_twstats_on_pca_results': {
-                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval -o qcedplink_pca.tw"
+                        'command': "twstats -t ../../twtable -i %qcedplink_pca_eval -o qcedplink_pca.tw | echo 'twstats run on pca results of qced plink bfiles'"
                 },
             }
 ```
