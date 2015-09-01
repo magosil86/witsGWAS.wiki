@@ -360,3 +360,10 @@ else:
 **Saving**
 
 Save the extended `pipeline_qcplink_tasks15-20of20_stages_config.py` file as **`pipeline_qcplink_tasks15-20of20_stages_config_extended.py`**
+
+**All done! we can now run the pipeline**
+
+```bash
+cd witsGWAS/
+rubra pipeline_qcplink_tasks15-20of20_extended.py --config pipeline_qcplink_tasks15-20of20_config_extended.py pipeline_qcplink_tasks15-20of20_stages_config_extended.py PlinkUserInput.py --style run
+```
