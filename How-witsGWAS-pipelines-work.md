@@ -64,7 +64,7 @@ cd witsGWAS/
 rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --style flowchart
 ```
 
-**Side note for WITS cluster users:** Need to log into a worker node on the cluster first, as flowcharts can't be generated from cream
+**Side note for WITS cluster users:** Need to log into a worker node on the cluster first, as flowcharts can't be generated from cream e.g. `ssh n13.core.wits.ac.za`
 
 `qsub -I -q medium`
 
