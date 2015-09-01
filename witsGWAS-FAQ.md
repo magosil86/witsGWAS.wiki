@@ -157,4 +157,4 @@ subprocess.CalledProcessError: Command 'dot -Gsize='(11,8)'  -Tsvg < /tmp/tmpeQa
 ```
 
 **Recourse:** (Specific to WITS cluster users)
-An error that may arise when attempting to generate a flowchart from within cream. Flowcharts should be generated using worker nodes rather than cream as they (flowcharts) require the dot program.
+An error that may arise when attempting to generate a flowchart from within cream. Flowcharts should be generated using worker nodes rather than cream as they (flowcharts) require the dot program. To use a worker node type the following command at the unix prompt: `ssh n13.core.wits.ac.za`
