@@ -1,3 +1,5 @@
+## Getting Help
+
 ### Error messages
 
 **Problem:** Task completed successfully statement is printed but still getting an `Error: command failed:` statement 
