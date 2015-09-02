@@ -21,6 +21,15 @@
 ## Downloads
 setup a way for users to have a copy of the repository in the home directories
 
-## Configuration
- 1. Provide step -by- step instructions on modifying the Rubra utility.py and cluster.py scripts
+## Configuration for Rubra's `cluster_job.py`
+
+A comparison of the differences between Rubra's `cluster_job.py` and Rubra's `cluster_job.py edited for witsGWAS`
+
+![cluster_job_diffchecker02092015_excerpt1](https://cloud.githubusercontent.com/assets/8364031/9631930/6a2b522e-5184-11e5-9a63-f91a59340e78.png)
+![cluster_job_diffchecker02092015_excerpt2](https://cloud.githubusercontent.com/assets/8364031/9631931/7046d14c-5184-11e5-83f8-6bf98a8b267d.png)
+![cluster_job_diffchecker02092015_excerpt3](https://cloud.githubusercontent.com/assets/8364031/9631936/7353ce62-5184-11e5-85ea-16f7d965b2b6.png)
+![cluster_job_diffchecker02092015_excerpt4](https://cloud.githubusercontent.com/assets/8364031/9631939/75ab8b78-5184-11e5-93e7-f5840ea259f3.png)
+![cluster_job_diffchecker02092015_excerpt5](https://cloud.githubusercontent.com/assets/8364031/9631941/77bcaf00-5184-11e5-976c-d24011ac2191.png)
+![cluster_job_diffchecker02092015_excerpt6](https://cloud.githubusercontent.com/assets/8364031/9631944/7d17e4d8-5184-11e5-80e9-98067e3fdbd6.png)
+
  2. Supply a guide on how the gwaspipe module setup
