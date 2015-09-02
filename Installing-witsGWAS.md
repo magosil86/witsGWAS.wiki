@@ -17,11 +17,12 @@
 **Note:** 
  1. The software listed above is already available on the WITS cluster through the gwaspipe module
  2. Rubra also takes care of the installation of Ruffus 2.2
+ 3. WITS cluster users need not apply any changes to Rubra's `cluster_job.py`
 
 ## Downloads
 setup a way for users to have a copy of the repository in the home directories
 
-## Configuration for Rubra's `cluster_job.py`
+### Changes that need to be made to Rubra's `cluster_job.py`
 
 A comparison of the differences between Rubra's `cluster_job.py` and Rubra's `cluster_job.py edited for witsGWAS`
 
@@ -32,9 +33,11 @@ A comparison of the differences between Rubra's `cluster_job.py` and Rubra's `cl
 ![cluster_job_diffchecker02092015_excerpt5](https://cloud.githubusercontent.com/assets/8364031/9631941/77bcaf00-5184-11e5-976c-d24011ac2191.png)
 ![cluster_job_diffchecker02092015_excerpt6](https://cloud.githubusercontent.com/assets/8364031/9631944/7d17e4d8-5184-11e5-80e9-98067e3fdbd6.png)
 
-2. ### Changes made to PBS Torque
+### 2. Changes that need to be made to PBS Torque
 
 added keep-completed flag **15 secs** to allow rubra time to catch completed jobs
 
 
- 3. Supply a guide on how the gwaspipe module setup
+### 3. Setting the environment 
+
+witsGWAS uses a module called gwaspipe 
