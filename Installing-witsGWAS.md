@@ -38,6 +38,37 @@ A comparison of the differences between Rubra's `cluster_job.py` and Rubra's `cl
 added keep-completed flag **15 secs** to allow rubra time to catch completed jobs
 
 
-### 3. Setting the environment 
+### 3. Setting -up the environment 
 
-witsGWAS uses a module called gwaspipe 
+witsGWAS uses a module called gwaspipe as referred to in **`pipeline_name_stages_config.py`** files
+
+**Note to WITS cluster users:** the gwaspipe module can be viewed by logging into worker no.1
+
+```bash
+ssh n01.core.wits.ac.za
+more /etc/modulefiles/gwaspipe
+```
+
+An image showing the contents of the gwaspipe module
+
+```python
+#%Module 1.0
+#
+#  bioinf module for use with 'environment-modules' package:
+#  sets up path to provide access to bioinformatics software
+# 
+
+
+setenv LANG "en_GB.UTF-8"
+setenv LC_ALL "en_GB.UTF-8"
+prepend-path PATH /opt/exp_soft/bioinf/bin
+prepend-path PATH /opt/exp_soft/apt/bin
+prepend-path PATH /opt/exp_soft/python27/bin
+prepend-path PERL5LIB /opt/exp_soft/bioinf/lib/perl5/site_perl/
+prepend-path R_LIBS /opt/exp_soft/bioinf/R
+prepend-path LD_LIBRARY_PATH /opt/exp_soft/lib64
+prepend-path LD_LIBRARY_PATH /opt/exp_soft/bioinf/lib64
+prepend-path LD_LIBRARY_PATH /opt/exp_soft/bioinf/lib
+prepend-path  PYTHONPATH /opt/exp_soft/bioinf/lib64/python/
+```
+
