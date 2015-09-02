@@ -1,5 +1,10 @@
-## Downloads
-setup a way for users to have a copy of the repository in their home directories
+### Downloads
+
+**For WITS cluster users:** To Get a copy of witsGWAS:
+
+1. Copy the witsGWAS folder at `/opt/exp_soft/bioinf/witsGWAS/` into you `home` directory.
+2. Take a look at the README.txt for quick setup info 
+
 
 ### witsGWAS software requirements
  
