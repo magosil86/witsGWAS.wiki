@@ -11,9 +11,9 @@
 | Software               | Version  |
 |:---------------------- |:-------- |
 | Admixture              | 1.21     |
-| Affymetrix Power Tools |          |
+| Affymetrix Power Tools | 1.15.2   |
 | Eigenstrat             |          |
-| Emmax                  |          |
+| Emmax                  | 23.1.1   | 
 | Perl                   | 5.10.1   |
 | PLINK                  | 1.07     |
 | PLINK                  | 1.9      |
