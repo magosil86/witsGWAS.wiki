@@ -1,4 +1,7 @@
-## Table of Software requirements for witsGWAS
+## Downloads
+setup a way for users to have a copy of the repository in their home directories
+
+### witsGWAS software requirements
  
 | Software               | Version  |
 |:---------------------- |:-------- |
@@ -20,8 +23,6 @@
  3. WITS cluster users need NOT apply any changes to Rubra's `cluster_job.py`
  4. WITS cluster users do NOT need to create the environment module `gwaspipe` as it is already available on the cluster
 
-## Downloads
-setup a way for users to have a copy of the repository in the home directories
 
 ### Changes that need to be made to Rubra's `cluster_job.py`
 
