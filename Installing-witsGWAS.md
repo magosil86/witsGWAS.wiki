@@ -17,7 +17,8 @@
 **Note:** 
  1. The software listed above is already available on the WITS cluster through the gwaspipe module
  2. Rubra also takes care of the installation of Ruffus 2.2
- 3. WITS cluster users need not apply any changes to Rubra's `cluster_job.py`
+ 3. WITS cluster users need NOT apply any changes to Rubra's `cluster_job.py`
+ 4. WITS cluster users do NOT need to create the environment module `gwaspipe` as it is already available on the cluster
 
 ## Downloads
 setup a way for users to have a copy of the repository in the home directories
