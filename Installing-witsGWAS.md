@@ -49,7 +49,7 @@ added keep-completed flag **15 secs** to allow rubra time to catch completed job
 
 witsGWAS uses a module called gwaspipe as referred to in **`pipeline_name_stages_config.py`** files
 
-**Note to WITS cluster users:** the gwaspipe module can be viewed by logging into worker no.1
+**Note to WITS cluster users:** the gwaspipe module can be viewed by logging into worker node no.1
 
 ```bash
 ssh n01.core.wits.ac.za
