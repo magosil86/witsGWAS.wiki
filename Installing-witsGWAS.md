@@ -22,11 +22,8 @@
 | Rubra                  | 0.1.5    |
 | Ruffus                 | 2.2      |
 
-**Note:** 
- 1. The software listed above is already available on the WITS cluster through the gwaspipe module
- 2. Rubra also takes care of the installation of Ruffus 2.2
- 3. WITS cluster users need NOT apply any changes to Rubra's `cluster_job.py`
- 4. WITS cluster users do NOT need to create the environment module `gwaspipe` as it is already available on the cluster
+**Note:**
+ * Installing Rubra automatically takes care of the installation of Ruffus 2.2
 
 
 ### Changes that need to be made to Rubra's `cluster_job.py`
@@ -47,7 +44,7 @@ added keep-completed flag **15 secs** to allow rubra time to catch completed job
 
 ### 3. Setting -up the environment 
 
-witsGWAS uses a module called `gwaspipe` as referred to in **`pipeline_name_stages_config.py`** files. Create a `gwaspipe` module that sets up paths to provide access to bioinformatics software. See the image below as a guide:
+witsGWAS uses a module called `gwaspipe` as referred to in **`pipeline_name_stages_config.py`** files. Create a module entitled: **`gwaspipe`** that sets up paths to provide access to bioinformatics software. See the image below as a guide:
 
 An image showing the contents of the `gwaspipe` module
 
@@ -73,11 +70,16 @@ prepend-path  PYTHONPATH /opt/exp_soft/bioinf/lib64/python/
 ```
 
 
-
-**Note to WITS cluster users:** the gwaspipe module can be viewed by logging into worker node no.1
+===
+**Note to WITS cluster users:** 
+ * The gwaspipe module can be viewed by logging into worker node no.1
 
 ```bash
 ssh n01.core.wits.ac.za
 more /etc/modulefiles/gwaspipe
 ```
+ 
+ 1. The software listed in the witsGWAS software requirements above is already available on the WITS cluster through the gwaspipe module
+ 2. WITS cluster users need NOT apply any changes to Rubra's `cluster_job.py`
+ 3. WITS cluster users do NOT need to create the environment module `gwaspipe` as it is already available on the cluster
 
