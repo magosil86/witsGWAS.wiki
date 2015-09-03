@@ -47,16 +47,9 @@ added keep-completed flag **15 secs** to allow rubra time to catch completed job
 
 ### 3. Setting -up the environment 
 
-witsGWAS uses a module called gwaspipe as referred to in **`pipeline_name_stages_config.py`** files
+witsGWAS uses a module called `gwaspipe` as referred to in **`pipeline_name_stages_config.py`** files. Create a `gwaspipe` module that sets up paths to provide access to bioinformatics software. See the image below as a guide:
 
-**Note to WITS cluster users:** the gwaspipe module can be viewed by logging into worker node no.1
-
-```bash
-ssh n01.core.wits.ac.za
-more /etc/modulefiles/gwaspipe
-```
-
-An image showing the contents of the gwaspipe module
+An image showing the contents of the `gwaspipe` module
 
 ```python
 #%Module 1.0
@@ -77,5 +70,14 @@ prepend-path LD_LIBRARY_PATH /opt/exp_soft/lib64
 prepend-path LD_LIBRARY_PATH /opt/exp_soft/bioinf/lib64
 prepend-path LD_LIBRARY_PATH /opt/exp_soft/bioinf/lib
 prepend-path  PYTHONPATH /opt/exp_soft/bioinf/lib64/python/
+```
+
+
+
+**Note to WITS cluster users:** the gwaspipe module can be viewed by logging into worker node no.1
+
+```bash
+ssh n01.core.wits.ac.za
+more /etc/modulefiles/gwaspipe
 ```
 
