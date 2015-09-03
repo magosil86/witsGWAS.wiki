@@ -31,7 +31,7 @@
 
 ### Changes that need to be made to Rubra's `cluster_job.py`
 
-A comparison of the differences between Rubra's `cluster_job.py` and Rubra's `cluster_job.py edited for witsGWAS`
+A comparison of the differences between Rubra's `cluster_job.py` (**left**) and Rubra's `cluster_job.py edited for witsGWAS` (**right**)
 
 ![cluster_job_diffchecker02092015_excerpt1](https://cloud.githubusercontent.com/assets/8364031/9631930/6a2b522e-5184-11e5-9a63-f91a59340e78.png)
 ![cluster_job_diffchecker02092015_excerpt2](https://cloud.githubusercontent.com/assets/8364031/9631931/7046d14c-5184-11e5-83f8-6bf98a8b267d.png)
