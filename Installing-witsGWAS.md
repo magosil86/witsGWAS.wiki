@@ -48,9 +48,18 @@ Customizing Rubra for your cluster
 ![cluster_job_diffchecker02092015_excerpt5](https://cloud.githubusercontent.com/assets/8364031/9631941/77bcaf00-5184-11e5-976c-d24011ac2191.png)
 ![cluster_job_diffchecker02092015_excerpt6](https://cloud.githubusercontent.com/assets/8364031/9631944/7d17e4d8-5184-11e5-80e9-98067e3fdbd6.png)
 
+**Tip:** Rubra's `cluster_job.py` can be customized to run on an SGE cluster instead of PBS torque. See lines 140 - 152 in `cluster_job.py`
+
+
 ### 2. Changes that need to be made to PBS Torque
 
-added keep-completed flag **15 secs** to allow rubra time to catch completed jobs
+witsGWAS produces flagFiles (.Success) to track successful completion of jobs. To facilitate this, the keep-completed attribute in PBS Torque is set to **15 secs**.
+
+
+**Notes:** TORQUE provides the ability to report on the status of completed jobs for a configurable duration after the job has completed. This can be enabled by setting the keep_completed attribute on the job execution queue. This should be set to the number of seconds that jobs should be held in the queue. Completed jobs will be reported in the C state and the exit status is seen in the exit_status job attribute (**Submitting and managing jobs, section 2.5, TORQUE Administrator Guide, version 4.1.4**).
+
+
+
 
 
 ### 3. Setting -up the environment 
