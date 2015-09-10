@@ -17,12 +17,20 @@ mkdir qced_dataset-hm3
 cd qced_dataset-hm3
 ```
 
-* Merge the dataset with hapmap 3 populations 
+* Merge the dataset with hapmap3 populations 
 
   Yoruban (YRI), European (CEU), Chinese (CHB) hapmap3  datasets can be accessed [here]()
 
 ```
-plink --bfile qced_dataset --geno 0.1 --bmerge hm3-pops/YRI.bed hm3-pops/YRI.bim hm3-pops/YRI.fam --make-bed --out qced_dataset_merge_y
+plink --bfile qced_dataset --geno 0.1 --allow-no-sex --bmerge YRI.bed YRI.bim YRI.fam --make-bed --out qced_dataset_merge_y
 ```
-**Note:** Setting the geno option at `--geno 0.1` ensures that we exclude SNPs having a call rate < 90%.
-For more stringency, the `--geno` option can be set as low as `--geno 0.02` thereby excluding SNPs with a call rate < 98%.
+**Note:** Setting the geno option at **`--geno 0.1`** ensures that we exclude SNPs having a call rate < 90%.
+For more stringency, the `--geno` option can be set as low as **`--geno 0.02`** thereby excluding SNPs with a call rate < 98%.
+
+PLINK may complain about mis-matching SNPs and produce a **`qced_dataset_merge_y.missnp`** file
+
+To rectify this we'll carry out a strand flip operation, but first we shall rename the **`qced_dataset_merge_y.missnp`** file as **`qced_dataset_merge_y1.txt`** so that it does not get over-written by future operations.
+
+```bash
+mv qced_dataset_merge_y.missnp qced_dataset_merge_y1.txt
+```
