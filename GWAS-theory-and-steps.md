@@ -48,4 +48,4 @@ witsGWAS pipelines were built to automate the basic GWAS workflow outlined below
 ![o_3dbcef00636557e8_043](https://cloud.githubusercontent.com/assets/8364031/9788630/06cd5746-57c3-11e5-8c30-9c6f51c04221.png)
 ![o_3dbcef00636557e8_044](https://cloud.githubusercontent.com/assets/8364031/9788610/069499ba-57c3-11e5-94be-6ad1785b1633.png)
 
-Acknowledgements: Ananyo Choudhury
+**Acknowledgements:** Ananyo Choudhury
