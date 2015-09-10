@@ -11,15 +11,15 @@
 
 **Using PCA to determine the likely ethnic population of the dataset**
 
-1. Create a directory to store the merged dataset
+* Create a directory to store the merged dataset
 ```bash
 mkdir qced_dataset-hm3
 cd qced_dataset-hm3
 ```
 
-2. Merge the dataset with hapmap 3 populations 
+* Merge the dataset with hapmap 3 populations 
 
-Yoruban (YRI), European (CEU), Chinese (CHB) hapmap3  datasets can be accessed [here]()
+  Yoruban (YRI), European (CEU), Chinese (CHB) hapmap3  datasets can be accessed [here]()
 
 ```
 plink --bfile qced_dataset --geno 0.1 --bmerge hm3-pops/YRI.bed hm3-pops/YRI.bim hm3-pops/YRI.fam --make-bed --out qced_dataset_merge_y
