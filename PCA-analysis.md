@@ -1,4 +1,4 @@
-## Goal: Perform structure analysis
+## Performing structure analysis
 
 **Why:** 
 
