@@ -1,4 +1,4 @@
-## witsGWAS pipelines automate the basic GWAS workflow outlined below:
+## The development of witsGWAS pipelines was guided by the basic GWAS workflow outlined below:
 ==
 
 **Zoom in on the web browser to get a better view of the images**
