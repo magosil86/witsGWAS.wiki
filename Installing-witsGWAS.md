@@ -1,34 +1,45 @@
-### Downloads
+## Getting a copy of witsGWAS:
 
-**For WITS cluster users:** To Get a copy of witsGWAS:
+**For WITS cluster users:**
 
 1. Copy the witsGWAS folder at `/opt/exp_soft/bioinf/witsGWAS/` into your `home` directory.
 2. Take a look at the README.txt for quick setup info 
 
 
-### witsGWAS software requirements
+
+**For Independent users:**
+
+
+witsGWAS software requirements
  
 | Software               | Version  |
 |:---------------------- |:-------- |
-| Admixture              | 1.21     |
+| Admixture              | >= 1.21  |
 | Affymetrix Power Tools | 1.15.2   |
 | Eigenstrat             |          |
-| Emmax                  | 23.1.1   | 
-| Perl                   | 5.10.1   |
-| PLINK                  | 1.07     |
-| PLINK                  | 1.9      |
+| Emmax                  | >= 23.1.1| 
+| Perl                   | >= 5.10.1|
+| PLINK                  | >= 1.07  |
+| PLINK                  | >= 1.9   |
 | Python                 | >= 2.7.2 |
 | R                      | >= 3.2.1 |
 | Rubra                  | 0.1.5    |
 | Ruffus                 | 2.2      |
 
-**Note:**
- * Installing Rubra automatically takes care of the installation of Ruffus 2.2
+Installing Rubra
+
+* git clone https://github.com/bjpop/rubra
+* cd rubra
+* python setup.py install
+
+**Note:** Installing Rubra automatically takes care of the installation of Ruffus 2.2
 
 
-### Changes that need to be made to Rubra's `cluster_job.py`
+Customizing Rubra for your cluster
 
-A comparison of the differences between Rubra's `cluster_job.py` (**left**) and Rubra's `cluster_job.py edited for witsGWAS` (**right**).
+  * Update the names of the job queues in Rubra's `cluster_job.py` with ones relevant to your cluster. See the example below (lines 96 -111) replacing Rubra's job queues (**terri** and **terri-smp**) with WITS cluster specific queues (**WitsLong** and **medium**).
+
+*A comparison of the differences between Rubra's `cluster_job.py` (**left**) and Rubra's `cluster_job.py edited for witsGWAS` (**right**).*
 
 ![cluster_job_diffchecker02092015_excerpt1](https://cloud.githubusercontent.com/assets/8364031/9631930/6a2b522e-5184-11e5-9a63-f91a59340e78.png)
 ![cluster_job_diffchecker02092015_excerpt2](https://cloud.githubusercontent.com/assets/8364031/9631931/7046d14c-5184-11e5-83f8-6bf98a8b267d.png)
