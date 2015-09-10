@@ -22,7 +22,7 @@ cd qced_dataset-hm3
   Yoruban (YRI), European (CEU), Chinese (CHB) hapmap3  datasets can be accessed [here]()
 
 ```
-plink --bfile qced_dataset --geno 0.1 --allow-no-sex --bmerge YRI.bed YRI.bim YRI.fam --make-bed --out qced_dataset_merge_y
+plink --bfile qced_dataset --geno 0.1 --bmerge YRI.bed YRI.bim YRI.fam --make-bed --out qced_dataset_merge_y
 ```
 **Note:** Setting the geno option at **`--geno 0.1`** ensures that we exclude SNPs having a call rate < 90%.
 For more stringency, the `--geno` option can be set as low as **`--geno 0.02`** thereby excluding SNPs with a call rate < 98%.
@@ -33,4 +33,14 @@ To rectify this we'll carry out a strand flip operation, but first we shall rena
 
 ```bash
 mv qced_dataset_merge_y.missnp qced_dataset_merge_y1.txt
+```
+
+```
+plink --bfile qced_dataset --flip qced_dataset_merge_y1.txt --make-bed --out qced_dataset_merge_y1
+```
+
+Now that we've carried out the strand flip, we'll re-merge the output of the flip operation with the Yoruban dataset.
+
+```
+plink --bfile qced_dataset_merge_y1 --geno 0.02 --bmerge YRI.bed YRI.bim YRI.fam --make-bed --out qced_dataset_merge_y
 ```
