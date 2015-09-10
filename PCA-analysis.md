@@ -44,3 +44,9 @@ Now that we've carried out the strand flip, we'll re-merge the output of the fli
 ```
 plink --bfile qced_dataset_merge_y1 --geno 0.02 --bmerge YRI.bed YRI.bim YRI.fam --make-bed --out qced_dataset_merge_y
 ```
+**Option:**
+If merge errors persist even after executing a strand flip, offending variants can be removed from the dataset **(use with CAUTION)**
+
+```
+plink --bfile qced_dataset_merge_y2 --exclude qced_dataset_merge_y.missnp --make-bed --out qced_dataset_merge_y3
+```
