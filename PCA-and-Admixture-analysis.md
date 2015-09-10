@@ -76,4 +76,12 @@ plink --bfile qced_dataset_merge_yce --extract plink.prune.in --make-bed --out p
 
 Each SNP that has an R^2 value of greater than 0.2 with any other SNP within a 50-SNP sliding window (advanced by 10 SNPs each time) will be removed.
 
+* Run PCA
+
 * That's it! We can now Visualize the PCA plot in [Genesis](http://www.bioinf.wits.ac.za/software/genesis/downloads.html) 
+
+** Using the Admixture program to examine the dataset for structure**
+
+* Determine k
+
+* Run admixture
