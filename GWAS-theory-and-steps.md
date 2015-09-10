@@ -1,6 +1,7 @@
 witsGWAS pipelines were built to automate the basic GWAS workflow outlined below:
 ===
 
+**Zoom in on the web browser to get a better view of the images**
 
 ![o_3dbcef00636557e8_000](https://cloud.githubusercontent.com/assets/8364031/9788653/070ef55c-57c3-11e5-9b43-0af867f7d81c.png)
 ![o_3dbcef00636557e8_001](https://cloud.githubusercontent.com/assets/8364031/9788632/06d1cf92-57c3-11e5-8f6e-0885d3627691.png)
