@@ -10,6 +10,22 @@
 
 **Assumptions:**
 
+Completion of sample QC checking for:
+
+ * discordant sex information
+ * calculating missingness
+ * heterozygosity scores
+ * relatedness (IBD calculations)
+
+Completion of SNP QC checking:
+
+ * minor allele frequencies
+ * SNP missingness
+ * differential missingness
+ * Hardy Weinberg equilibrium deviations
+
+
+
 
 **Using PCA to determine the likely ethnic population of the dataset**
 
