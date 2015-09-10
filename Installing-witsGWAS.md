@@ -62,10 +62,8 @@ witsGWAS produces flagFiles (.Success) to track successful completion of jobs. T
 
 
 
-### 3. Download the witsGWAS codebase
-provide link to binaries
 
-### 4. Setting -up the environment 
+### 3. Setting -up the environment 
 
 witsGWAS uses a module called `gwaspipe` as referred to in **`pipeline_name_stages_config.py`** files. Create a module entitled: **`gwaspipe`** that sets up paths to provide access to bioinformatics software. See the image below as a guide:
 
@@ -92,6 +90,8 @@ prepend-path LD_LIBRARY_PATH /opt/exp_soft/bioinf/lib
 prepend-path  PYTHONPATH /opt/exp_soft/bioinf/lib64/python/
 ```
 
+### 4. Download the witsGWAS codebase
+provide link to binaries
 
 ===
 **Note to WITS cluster users:** 
