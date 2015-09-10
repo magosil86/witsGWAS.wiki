@@ -49,4 +49,19 @@ If merge errors persist even after executing a strand flip, offending variants c
 
 ```
 plink --bfile qced_dataset_merge_y1 --exclude qced_dataset_merge_y.missnp --make-bed --out qced_dataset_merge_y2
+
+#Re-merge after excluding SNPs
+plink --bfile qced_smx_merge_y2 --geno 0.1 --bmerge YRI.bed YRI.bim YRI.fam --make-bed --out qced_smx_merge_y
+```
+
+Merge the `qced_dataset_merge_y` dataset with the Chinese (CHB) hapmap3 dataset
+
+```
+plink --bfile qced_smx_merge_y --geno 0.1 --bmerge CHB.bed CHB.bim CHB.fam --make-bed --out qced_smx_merge_yc
+```
+
+Merge the `qced_dataset_merge_yc` dataset with the European (CEU) hapmap3 dataset
+
+```
+plink --bfile qced_smx_merge_yc --geno 0.1 --bmerge CEU.bed CEU.bim CEU.fam --make-bed --out qced_smx_merge_yce
 ```
