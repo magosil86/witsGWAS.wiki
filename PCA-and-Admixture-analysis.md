@@ -2,8 +2,10 @@
 
 **Why:** 
 
-1. Determine what the ethnic population of the dataset might be - PCA (Principal Component Analysis)
+1. Determine what the ethnic population of the dataset might be - PCA 
 2. Determine whether the dataset might be admixed or have structure - Admixture
+
+**Note:** Merging datasets, as is required for PCA (Principal Component Analysis) requires frequent user intervention e.g. troubleshooting strand errors. As such, the commands for carrying out structure analysis have Not been incorporated into a pipeline, rather they are to be executed individually at a Unix prompt.
 
 
 **Assumptions:**
@@ -80,7 +82,7 @@ Each SNP that has an R^2 value of greater than 0.2 with any other SNP within a 5
 
 * That's it! We can now Visualize the PCA plot in [Genesis](http://www.bioinf.wits.ac.za/software/genesis/downloads.html) 
 
-** Using the Admixture program to examine the dataset for structure**
+**Using the Admixture program to examine the dataset for structure**
 
 * Determine k
 
