@@ -25,5 +25,4 @@ cd qced_dataset-hm3
 plink --bfile qced_dataset --geno 0.1 --bmerge hm3-pops/YRI.bed hm3-pops/YRI.bim hm3-pops/YRI.fam --make-bed --out qced_dataset_merge_y
 ```
 **Note:** Setting the geno option at `--geno 0.1` ensures that we exclude SNPs having a call rate < 90%.
-
-For more stringency the `--geno` option can be set as low as `--geno 0.02` thereby excluding SNPs with a call rate < 98% 
+For more stringency, the `--geno` option can be set as low as `--geno 0.02` thereby excluding SNPs with a call rate < 98%.
