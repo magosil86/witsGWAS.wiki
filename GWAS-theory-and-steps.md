@@ -1,5 +1,5 @@
 ###### witsGWAS pipelines were built to automate the basic GWAS workflow outlined below:
-
+=
 
 Zoom in on the web browser to get a better view of the images
 
