@@ -27,7 +27,7 @@
 **Advanced GWAS topics**
 * [[Advanced association testing]]
 * [[PCA and Admixture analysis]]
-* [[Admixture analysis]]
+
 
 **Getting help**
 
