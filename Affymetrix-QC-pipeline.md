@@ -92,4 +92,4 @@ The Affymetrix QC pipeline results will be stored in the current project directo
 
 ## Example dataset with results of analysis
 
-## Guide table explaining the results
+
