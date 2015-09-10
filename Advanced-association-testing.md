@@ -81,7 +81,7 @@ Edit the following variables in `AdvancedAssocUserInput.py`
 
 ### A flowchart of tasks in the advanced association testing pipeline
 
-![fowchart_qcplink_1-5](https://cloud.githubusercontent.com/assets/8364031/9560260/d87f9622-4e0a-11e5-8061-9b65721092b8.png)
+![flowchart_adv_assoc](https://cloud.githubusercontent.com/assets/8364031/9785525/f76c0c4c-57aa-11e5-8df0-2e57b0721f07.png)
 
 
 
