@@ -3,6 +3,7 @@
 **About witsGWAS**
 * [[What problem does witsGWAS solve?]]
 * [[witsGWAS design principles]]
+* [[GWAS theory and steps]]
 
 **Getting started**
 
