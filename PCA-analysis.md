@@ -68,4 +68,12 @@ plink --bfile qced_smx_merge_yc --geno 0.1 --bmerge CEU.bed CEU.bim CEU.fam --ma
 
 * Prune the `qced_dataset_merge_yce` dataset to reduce the number of markers per LD block
 
-  Each SNP that has an R^2 value of greater than 0.2 with any other SNP within a 50-SNP sliding window (advanced by 10 SNPs each time) will be removed.
+```
+plink --bfile qced_dataset_merge_yce --indep-pairwise 50 10 0.2
+
+plink --bfile qced_dataset_merge_yce --extract plink.prune.in --make-bed --out pruned_qced_dataset_merge_yce
+```
+
+Each SNP that has an R^2 value of greater than 0.2 with any other SNP within a 50-SNP sliding window (advanced by 10 SNPs each time) will be removed.
+
+* That's it! We can now Visualize the PCA plot in [Genesis](http://www.bioinf.wits.ac.za/software/genesis/downloads.html) 
