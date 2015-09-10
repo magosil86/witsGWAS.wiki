@@ -65,3 +65,7 @@ Merge the `qced_dataset_merge_yc` dataset with the European (CEU) hapmap3 datase
 ```
 plink --bfile qced_smx_merge_yc --geno 0.1 --bmerge CEU.bed CEU.bim CEU.fam --make-bed --out qced_smx_merge_yce
 ```
+
+* Prune the `qced_dataset_merge_yce` dataset to reduce the number of markers per LD block
+
+  Each SNP that has an R^2 value of greater than 0.2 with any other SNP within a 50-SNP sliding window (advanced by 10 SNPs each time) will be removed.
