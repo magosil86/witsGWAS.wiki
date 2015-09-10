@@ -24,10 +24,12 @@ Completion of SNP QC checking:
  * differential missingness
  * Hardy Weinberg equilibrium deviations
 
+**Tools:**
+
+Admixture, Eigenstrat and PLINK 1.9
 
 
-
-**Using PCA to determine the likely ethnic population of the dataset**
+**Phase1: Using PCA to determine the likely ethnic population of the dataset**
 
 * Create a directory to store the merged dataset
 ```bash
@@ -98,7 +100,7 @@ Each SNP that has an R^2 value of greater than 0.2 with any other SNP within a 5
 
 * That's it! We can now Visualize the PCA plot in [Genesis](http://www.bioinf.wits.ac.za/software/genesis/downloads.html) 
 
-**Using the Admixture program to examine the dataset for structure**
+**Phase2: Using the Admixture program to examine the dataset for structure**
 
 * Determine k
 
