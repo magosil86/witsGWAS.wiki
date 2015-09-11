@@ -106,6 +106,33 @@ Each SNP that has an R^2 value of greater than 0.2 with any other SNP within a 5
 bash runpca.sh pruned_qced_dataset_merge_yce
 ```
 
+* Create a phenotype file
+```bash
+# Take a look at the .fam files
+head pruned_qced_dataset_merge_yce.fam
+head YRI.fam
+
+# Extract the first two columns from the Yoruba .fam file
+cut -f 1-2 -d \   YRI.fam | head
+cut -f 1-2 -d \   YRI.fam | sed -e 's/\(.*\)/\1 YRI/' |  head
+cut -f 1-2 -d \   YRI.fam | sed -e 's/\(.*\)/\1 YRI/' > pruned_qced_dataset_merge_yce.phe
+less pruned_qced_smx_merge_yce.phe
+
+# Extract the first two columns from the Chinese .fam file
+cut -f 1-2 -d \   CHB.fam | sed -e 's/\(.*\)/\1 CHB/' >> pruned_qced_dataset_merge_yce.phe
+less pruned_qced_dataset_merge_yce.phe
+
+# Extract the first two columns from the European .fam file
+cut -f 1-2 -d \   CEU.fam | sed -e 's/\(.*\)/\1 CEU/' >> pruned_qced_dataset_merge_yce.phe
+less pruned_qced_dataset_merge_yce.phe
+
+# Extract the first two columns from our dataset `qced_dataset`
+less ../qced_dataset.fam | head
+cut -f 1-2 -d \   ../qced_dataset.fam | sed -e 's/\(.*\)/\1 familyID_prefix/' |  head
+cut -f 1-2 -d \   ../qced_dataset.fam | sed -e 's/\(.*\)/\1 familyID_prefix/' >> pruned_qced_dataset_merge_yce.phe
+less pruned_qced_dataset_merge_yce.phe
+```
+
 * That's it! We can now Visualize the PCA plot in [Genesis](http://www.bioinf.wits.ac.za/software/genesis/) 
 
 **Phase2: Using the Admixture program to examine the dataset for structure**
