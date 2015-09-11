@@ -26,7 +26,7 @@ Completion of SNP QC checking:
 
 **Tools:**
 
-[Admixture](https://www.genetics.ucla.edu/software/admixture/), [Eigenstrat](http://genetics.med.harvard.edu/reich/Reich_Lab/Software.html) and [PLINK 1.9](https://www.cog-genomics.org/plink2/strat)
+[Admixture](https://www.genetics.ucla.edu/software/admixture/), [Eigenstrat](http://genetics.med.harvard.edu/reich/Reich_Lab/Software.html), [Genesis](http://www.bioinf.wits.ac.za/software/genesis/) and [PLINK 1.9](https://www.cog-genomics.org/plink2/strat)
 
 **Scripts:**
 * runadmix.sh
