@@ -1,6 +1,6 @@
 ## Performing structure analysis
 
-**Why:** 
+**Why?:** 
 
 1. Determine what the ethnic population of the dataset might be - PCA 
 2. Determine whether the dataset might be admixed or have structure - Admixture
@@ -28,7 +28,7 @@ Completion of SNP QC checking:
 
 [Admixture](https://www.genetics.ucla.edu/software/admixture/), [Eigenstrat](http://genetics.med.harvard.edu/reich/Reich_Lab/Software.html) and [PLINK 1.9](https://www.cog-genomics.org/plink2/strat)
 
-**Scripts**
+**Scripts:**
 * runadmix.sh
 * admix_cv.sh
 * runpca.sh
