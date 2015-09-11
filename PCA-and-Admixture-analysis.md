@@ -33,7 +33,7 @@ Completion of SNP QC checking:
 * admix_cv.sh
 * runpca.sh
 
-**Data**
+**Data:**
 * `YRI.bed YRI.bim YRI.fam`
 * `CHB.bed CHB.bim CHB.fam`
 * `CEU.bed CEU.bim CEU.fam`
