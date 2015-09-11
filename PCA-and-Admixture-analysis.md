@@ -28,6 +28,11 @@ Completion of SNP QC checking:
 
 [Admixture](https://www.genetics.ucla.edu/software/admixture/), [Eigenstrat](http://genetics.med.harvard.edu/reich/Reich_Lab/Software.html) and [PLINK 1.9](https://www.cog-genomics.org/plink2/strat)
 
+**Scripts**
+* runadmix.sh
+* admix_cv.sh
+* runpca.sh
+
 
 **Phase1: Using PCA to determine the likely ethnic population of the dataset**
 
