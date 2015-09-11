@@ -33,6 +33,11 @@ Completion of SNP QC checking:
 * admix_cv.sh
 * runpca.sh
 
+**Data**
+* `YRI.bed YRI.bim YRI.fam`
+* `CHB.bed CHB.bim CHB.fam`
+* `CEU.bed CEU.bim CEU.fam`
+
 
 **Phase1: Using PCA to determine the likely ethnic population of the dataset**
 
@@ -42,9 +47,7 @@ mkdir qced_dataset-hm3
 cd qced_dataset-hm3
 ```
 
-* Merge the dataset with hapmap3 populations 
-
-  Yoruban (YRI), European (CEU), Chinese (CHB) hapmap3  datasets can be accessed [here]()
+* Merge the dataset with hapmap3 populations: Yoruban (YRI), Chinese (CHB) and European (CEU)
 
 ```
 plink --bfile qced_dataset --geno 0.1 --bmerge YRI.bed YRI.bim YRI.fam --make-bed --out qced_dataset_merge_y
@@ -67,7 +70,7 @@ plink --bfile qced_dataset --flip qced_dataset_merge_y1.txt --make-bed --out qce
 Now that we've carried out the strand flip, we'll re-merge the output of the flip operation with the Yoruban dataset.
 
 ```
-plink --bfile qced_dataset_merge_y1 --geno 0.02 --bmerge YRI.bed YRI.bim YRI.fam --make-bed --out qced_dataset_merge_y
+plink --bfile qced_dataset_merge_y1 --geno 0.1 --bmerge YRI.bed YRI.bim YRI.fam --make-bed --out qced_dataset_merge_y
 ```
 **Option:**
 If merge errors persist even after executing a strand flip, offending variants can be removed from the dataset **(use with CAUTION)**
