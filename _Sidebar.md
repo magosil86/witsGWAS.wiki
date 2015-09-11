@@ -26,6 +26,7 @@
 
 **Advanced GWAS topics**
 * [[Advanced association testing]]
+* [[Population structure theory]]
 * [[PCA and Admixture analysis]]
 
 
