@@ -105,6 +105,28 @@ bash runpca.sh pruned_qced_dataset_merge_yce
 
 **Phase2: Using the Admixture program to examine the dataset for structure**
 
-* Determine k
+* Run admixture with cross validation flag `--cv` for `K values (2,3,4,5,6 and 7)` to determine the ideal `k` for the dataset
+```bash
+mkdir admix
+cd admix
+bash admix_cv.sh pruned_qced_dataset_merge_yce
+```
 
-* Run admixture
+* Now, we look for the `k` with the lowest error value
+```bash
+grep -h CV log*.out
+```
+
+* Clean-up, move the .P, .Q and .log files to a new directory called admix_cv
+```bash
+mkdir admix_cv
+mv *.P admix_cv
+mv *.Q admix_cv
+mv *.out admix_cv
+```
+
+* Re- run admixture, this time using the two `k's` with the lowest error values as **min** and **max** with the runadmix.sh script.
+```bash
+cd admix
+bash runadmix.sh pruned_qced_dataset_merge_yce
+```
