@@ -116,7 +116,7 @@ head YRI.fam
 cut -f 1-2 -d \   YRI.fam | head
 cut -f 1-2 -d \   YRI.fam | sed -e 's/\(.*\)/\1 YRI/' |  head
 cut -f 1-2 -d \   YRI.fam | sed -e 's/\(.*\)/\1 YRI/' > pruned_qced_dataset_merge_yce.phe
-less pruned_qced_smx_merge_yce.phe
+less pruned_qced_dataset_merge_yce.phe
 
 # Extract the first two columns from the Chinese .fam file
 cut -f 1-2 -d \   CHB.fam | sed -e 's/\(.*\)/\1 CHB/' >> pruned_qced_dataset_merge_yce.phe
