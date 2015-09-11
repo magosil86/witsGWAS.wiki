@@ -29,6 +29,7 @@ This guide will focus on extending the `pipeline_qcplink_tasks15-20of20.py` sub 
 
 **Understanding Ruffus pipeline tasks**
 
+Zoom in on the web browser to get a better view of the images
 ![pipeline_qcplink_tasks15-20_ruffus_excerpt8](https://cloud.githubusercontent.com/assets/8364031/9571141/36006e68-4f99-11e5-8e29-0b281e362206.png)
 
 Ruffus pipeline tasks can be viewed as having four main sections:
