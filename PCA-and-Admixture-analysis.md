@@ -165,3 +165,5 @@ mv *.out admix_cv
 cd admix
 bash runadmix.sh pruned_qced_dataset_merge_yce
 ```
+
+* That's it! We can now Visualize the Admixture plot in [Genesis](http://www.bioinf.wits.ac.za/software/genesis/)
