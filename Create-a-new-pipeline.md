@@ -9,6 +9,13 @@ To highlight the differences between the three pipeline styles, We will build th
 
 Building a ***classic Ruffus*** pipeline
 
+To build a witsGWAS pipeline we will need to create the following files using **pipeline_quickstart** templates:
+ * pipeline.py
+ * pipeline_config.py
+ * pipeline_stages_config.py
+ * UserInput.py
+
+
 Building a ***connect-by-flagFiles*** pipeline
 
 Building a ***mixed*** pipeline
