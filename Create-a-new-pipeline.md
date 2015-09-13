@@ -200,6 +200,25 @@ orig_plink_bfiles = working_files['plink_bfiles']
 no_duplicates_bfiles = os.path.join(witsGWAS_SCRIPTS_ROOT_DIR, SC.CURRENT_PROJECT_DIR, "nodups")
 ```
 
+###### Displaying project information
+
+This is where we provide the user with information about the current project run including: project name, project author and path to folder where the pipeline results will be stored i.e. the current project folder. 
+
+template: `pipeline_quickstart.py`
+
+```python
+# Print project information
+#==========================================
+
+print "Starting project %s" % working_files['projectname']
+print
+print "Intermediate files and output will be stored in %s" % SC.CURRENT_PROJECT_DIR
+print "Log dir is %s" % logDir
+print "Project author is %s" % working_files['projectauthor'] 
+print
+```
+
+our pipeline: `pipeline_checkduplicates.py`
 
 ###### pipeline tasks
 
