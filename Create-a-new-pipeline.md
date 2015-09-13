@@ -177,7 +177,25 @@ checkduplicates_plots = (os.path.join(witsGWAS_SCRIPTS_ROOT_DIR, SC.CURRENT_PROJ
 FM.create_dir(checkduplicates_plots)
 ```
 
+###### accessing intermediate result files
 
+This is where we specify paths to intermediate files we would like to access during the pipeline run as well as paths to files provided by the user
+
+template: `pipeline_quickstart.py`
+
+```python
+# Paths to intermediate result files
+#==========================================
+```
+
+our pipeline: `pipeline_checkduplicates.py`
+
+```python
+# Paths to intermediate result files
+#==========================================
+
+orig_plink_bfiles = working_files['plink_bfiles']
+```
 
 
 ###### pipeline tasks
