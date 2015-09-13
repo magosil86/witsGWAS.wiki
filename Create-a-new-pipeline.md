@@ -35,7 +35,17 @@ classic ruffus pipelines are most useful when the outputs from the previous step
 
 ###### pipeline overview
 
-The first step is to provide a description of the pipeline in the pipeline overview section. We shall be building a pipeline called `pipeline_checkduplicates.py`
+Provide a description of the pipeline in the pipeline overview section. We shall be building a pipeline called `pipeline_checkduplicates.py`
+
+template: `pipeline_quickstart.py`
+
+![pipeline_quickstart1](https://cloud.githubusercontent.com/assets/8364031/9836690/bfd06126-5a1a-11e5-8447-083e447f4d29.png)
+
+our pipeline: `pipeline_checkduplicates.py`
+
+![pipeline_quickstart5](https://cloud.githubusercontent.com/assets/8364031/9836700/fe5ea7c2-5a1a-11e5-819b-39823a314036.png)
+
+
 
 ###### pipeline imports
 
