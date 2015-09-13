@@ -220,6 +220,15 @@ print
 
 our pipeline: `pipeline_checkduplicates.py`
 
+This section should be left as is
+
+# Pipeline declarations
+#==========================================
+
+# create a flagfile to start the pipeline as well as permutation association testing
+FM.create_emptyfile('pipeline_quickstart.Start')
+
+
 ###### pipeline tasks
 
 Building a ***connect-by-flagFiles*** pipeline
