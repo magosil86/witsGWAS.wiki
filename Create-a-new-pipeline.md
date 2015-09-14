@@ -294,7 +294,7 @@ our pipeline: `pipeline_checkduplicates.py`
 #Task1.0: orig_plink_bfiles -> qcplink_check_duplicate_markers.log
 
 #Ruffus decorator
-@transform('qcplink.Start',                                         # Input             = qcplink
+@transform('checkduplicates.Start',                                         # Input             = checkduplicates
            suffix('.Start'),                                        # Input suffix      = .Start
            '.CheckDuplicateMarkers.Success')                        # Output suffix     = .CheckDuplicateMarkers.Success 
 
@@ -313,7 +313,7 @@ def checkfor_duplicate_markers(inputs, outputs):
 
 #Task1.1: qcplink_check_duplicate_markers.log -> duplicates.txt
 
-@transform(checkfor_duplicate_markers,                                     # Input             = qcplink
+@transform(checkfor_duplicate_markers,                                     # Input             = checkduplicates
            suffix('.CheckDuplicateMarkers.Success'),                       # Input suffix      = CheckDuplicateMarkers.Success
            add_inputs("qcplink_check_duplicate_markers.log"),              # additional Inputs = qcplink_check_duplicate_markers.log
            '.WriteOutDuplicates.Success')                                  # Output suffix     = .WriteOutDuplicates.Success
@@ -333,7 +333,7 @@ def write_out_duplicate_markers(inputs, outputs):
     
 #Task1.2: duplicates.txt -> duplicate_markers_rsids.txt
 
-@transform(write_out_duplicate_markers,                                    # Input             = qcplink
+@transform(write_out_duplicate_markers,                                    # Input             = checkduplicates
            suffix('.WriteOutDuplicates.Success'),                          # Input suffix      = WriteOutDuplicates.Success
            '.ExtractDuplicateMarkerRsids.Success')                         # Output suffix     = .ExtractDuplicateMarkerRsids.Success
            
@@ -349,9 +349,9 @@ def extract_duplicate_marker_rsids(inputs, outputs):
     print "Task 1.2 completed successfully \n"
 
 
-#Task1.3: duplicate_markers_rsids.txt -> qcplink.{fam, bim, bed} aka qcplink_bfiles
+#Task1.3: duplicate_markers_rsids.txt -> nodups.{fam, bim, bed} aka no_duplicates_bfiles
     
-@transform(extract_duplicate_marker_rsids,                                 # Input             = qcplink
+@transform(extract_duplicate_marker_rsids,                                 # Input             = checkduplicates
            suffix('.ExtractDuplicateMarkerRsids.Success'),                 # Input suffix      = .ExtractDuplicateMarkerRsids.Success
            add_inputs("duplicate_markers_rsids.txt"),                      # additional Inputs = duplicate_markers_rsids.txt
            '.RemoveDuplicateMarkers.Success')                              # Output suffix     = .RemoveDuplicateMarkers.Success
@@ -359,13 +359,13 @@ def extract_duplicate_marker_rsids(inputs, outputs):
 def remove_duplicate_markers(inputs, outputs):
 
     """
-    Remove duplicates markers and generate no_duplicates.{fam, bim, bed}.
+    Remove duplicates markers and generate nudups.{fam, bim, bed}.
     """
     
     duplicate_marker_rsids = inputs[1]
     
     flagFile = outputs
-    print "Removing duplicates markers and generate qcplink.{fam, bim, bed}."
+    print "Removing duplicates markers and generate nodups.{fam, bim, bed}."
     runStageCheck('remove_duplicate_markers', flagFile, orig_plink_bfiles, duplicate_marker_rsids)
     print "Task 1.3 completed successfully \n"
 
@@ -376,7 +376,7 @@ def remove_duplicate_markers(inputs, outputs):
 
 #Task1.4: no_duplicates_bfiles -> sexstat.sexcheck
 
-@transform(remove_duplicate_markers,                                # Input             = qcplink
+@transform(remove_duplicate_markers,                                # Input             = checkduplicates
            suffix('.RemoveDuplicateMarkers.Success'),               # Input suffix      = .RemoveDuplicateMarkers.Success
            '.Sexcheck.Success')                                     # Output suffix     = .Sexcheck.Success 
 
