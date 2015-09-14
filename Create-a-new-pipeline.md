@@ -3,9 +3,10 @@
 ### To-do list
 * Set a **single** goal for the pipeline
 * Take pen and paper and sketch a flowchart of tasks to be carried out
+* Select a pipeline style
 * Use the **pipeline_quickstart** templates to build a witsGWAS pipeline
 
-We will create a pipeline using the first five tasks of the PLINK QC pipeline
+We will create a pipeline using the first five tasks of the PLINK QC pipeline to highlight the differences between the three pipeline styles (***Classic Ruffus, connect-by-flagFiles*** and ***mixed***)
 
 To build a witsGWAS pipeline we will need the following files:
  * `pipeline_quickstart.py` (**ruffus pipeline**)
@@ -21,11 +22,12 @@ Step2: Sketch out the pipeline tasks and their order of execution
 
 ![pipeline_quickstart6](https://cloud.githubusercontent.com/assets/8364031/9836635/9de633c6-5a18-11e5-9fd3-8065c7e1d508.png)
 
-Step3: Build the pipeline style
+Step3: Select a pipeline style
 
+### Building a ***classic Ruffus*** pipeline
 
 **Key points to consider:**
-Ruffus pipelines use the outputs from the previous step as inputs for the next step. 
+*classic* ruffus pipelines are most useful when the outputs from the previous step will be directly used as inputs for the next step. Moreover, classic ruffus pipelines keep consistent filename prefixes. 
 
 Editing the `pipeline_quickstart.py` template to build a pipeline called `pipeline_checkduplicates.py`
 
@@ -358,7 +360,7 @@ def extract_duplicate_marker_rsids(inputs, outputs):
 def remove_duplicate_markers(inputs, outputs):
 
     """
-    Remove duplicates markers and generate no_duplicates.{fam, bim, bed}.
+    Remove duplicates markers and generate qcplink.{fam, bim, bed}.
     """
     
     duplicate_marker_rsids = inputs[1]
@@ -373,7 +375,7 @@ def remove_duplicate_markers(inputs, outputs):
 
 """ Tasks 1.4-2: Identify individuals with discordant sex information """
 
-#Task1.4: no_duplicates_bfiles -> sexstat.sexcheck
+#Task1.4: qcplink_bfiles -> sexstat.sexcheck
 
 @transform(remove_duplicate_markers,                                # Input             = qcplink
            suffix('.RemoveDuplicateMarkers.Success'),               # Input suffix      = .RemoveDuplicateMarkers.Success
@@ -386,10 +388,18 @@ def identify_indiv_discordant_sexinfo(inputs, outputs):
     flagFile = outputs
     print "Identifying individuals with discordant sex information."
     print "results will be written to sexstat.sexcheck"
-    runStageCheck('identify_indiv_discordant_sexinfo', flagFile, no_duplicates_bfiles)
+    runStageCheck('identify_indiv_discordant_sexinfo', flagFile, qcplink_bfiles)
     print "Task 1.4 completed successfully \n"
 
 ```
 
+
+
+
+###### pipeline tasks
+
+Building a ***connect-by-flagFiles*** pipeline
+
+Building a ***mixed*** pipeline
 
 Still under development. Please check back later!
