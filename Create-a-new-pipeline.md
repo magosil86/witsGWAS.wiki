@@ -248,11 +248,122 @@ FM.create_emptyfile('checkduplicates.Start')
 
 This is where we declare our pipeline tasks/stages as python functions
 
+template: `pipeline_quickstart.py`
+
 ```python
 # Pipeline tasks
 #==========================================
 ```
 
+our pipeline: `pipeline_checkduplicates.py`
+
+```python
+# Pipeline tasks
+#==========================================
+
+#Themes to describe related tasks 
+""" Tasks 1.0 - 1.3: Identify and remove duplicate markers """
+
+#Task goal 
+#Task1.0: orig_plink_bfiles -> qcplink_check_duplicate_markers.log
+
+#Ruffus decorator
+@transform('qcplink.Start',                                         # Input             = qcplink
+           suffix('.Start'),                                        # Input suffix      = .Start
+           '.CheckDuplicateMarkers.Success')                        # Output suffix     = .CheckDuplicateMarkers.Success 
+
+#Declaring the pipeline task as a python function
+def checkfor_duplicate_markers(inputs, outputs):
+    """
+    Read in plink binary files to check for duplicate markers.
+    """
+    
+    flagFile = outputs
+    print "checking for duplicate markers."
+    print "results will be written to qcplink_check_duplicate_markers.log"
+    runStageCheck('checkfor_duplicate_markers', flagFile, orig_plink_bfiles)
+    print "Task 1.0 completed successfully \n"
+
+#Task1.1: qcplink_check_duplicate_markers.log -> duplicates.txt
+
+@transform(checkfor_duplicate_markers,                                     # Input             = qcplink
+           suffix('.CheckDuplicateMarkers.Success'),                       # Input suffix      = CheckDuplicateMarkers.Success
+           add_inputs("qcplink_check_duplicate_markers.log"),              # additional Inputs = qcplink_check_duplicate_markers.log
+           '.WriteOutDuplicates.Success')                                  # Output suffix     = .WriteOutDuplicates.Success
+           
+def write_out_duplicate_markers(inputs, outputs):
+    """
+    Write out duplicate markers to duplicates.txt.
+    """
+    
+    plink_log_duplicate_markers = inputs[1]
+    
+    flagFile = outputs
+    print "Writing out duplicate markers to duplicates.txt."
+    runStageCheck('write_out_duplicate_markers', flagFile, plink_log_duplicate_markers)
+    print "Task 1.1 completed successfully \n"
+    
+    
+#Task1.2: duplicates.txt -> duplicate_markers_rsids.txt
+
+@transform(write_out_duplicate_markers,                                    # Input             = qcplink
+           suffix('.WriteOutDuplicates.Success'),                          # Input suffix      = WriteOutDuplicates.Success
+           '.ExtractDuplicateMarkerRsids.Success')                         # Output suffix     = .ExtractDuplicateMarkerRsids.Success
+           
+def extract_duplicate_marker_rsids(inputs, outputs):
+    """
+    Extract rsids of duplicate markers from duplicates.txt.
+    """
+    
+    flagFile = outputs
+    
+    print "Extract rsids of duplicate markers from duplicates.txt"
+    runStageCheck('extract_duplicate_marker_rsids', flagFile)
+    print "Task 1.2 completed successfully \n"
+
+
+#Task1.3: duplicate_markers_rsids.txt -> qcplink.{fam, bim, bed} aka qcplink_bfiles
+    
+@transform(extract_duplicate_marker_rsids,                                 # Input             = qcplink
+           suffix('.ExtractDuplicateMarkerRsids.Success'),                 # Input suffix      = .ExtractDuplicateMarkerRsids.Success
+           add_inputs("duplicate_markers_rsids.txt"),                      # additional Inputs = duplicate_markers_rsids.txt
+           '.RemoveDuplicateMarkers.Success')                              # Output suffix     = .RemoveDuplicateMarkers.Success
+           
+def remove_duplicate_markers(inputs, outputs):
+
+    """
+    Remove duplicates markers and generate qcplink.{fam, bim, bed}.
+    """
+    
+    duplicate_marker_rsids = inputs[1]
+    
+    flagFile = outputs
+    print "Removing duplicates markers and generate qcplink.{fam, bim, bed}."
+    runStageCheck('remove_duplicate_markers', flagFile, orig_plink_bfiles, duplicate_marker_rsids)
+    print "Task 1.3 completed successfully \n"
+
+
+
+
+""" Tasks 1.4-2: Identify individuals with discordant sex information """
+
+#Task1.4: qcplink_bfiles -> sexstat.sexcheck
+
+@transform(remove_duplicate_markers,                                # Input             = qcplink
+           suffix('.RemoveDuplicateMarkers.Success'),               # Input suffix      = .RemoveDuplicateMarkers.Success
+           '.Sexcheck.Success')                                     # Output suffix     = .Sexcheck.Success 
+
+def identify_indiv_discordant_sexinfo(inputs, outputs):
+    """
+    Identify individuals with discordant sex information.
+    """
+    flagFile = outputs
+    print "Identifying individuals with discordant sex information."
+    print "results will be written to sexstat.sexcheck"
+    runStageCheck('identify_indiv_discordant_sexinfo', flagFile, qcplink_bfiles)
+    print "Task 1.4 completed successfully \n"
+
+```
 
 
 
