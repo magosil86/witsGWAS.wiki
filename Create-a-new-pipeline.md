@@ -246,7 +246,34 @@ FM.create_emptyfile('checkduplicates.Start')
 
 ###### Declaring pipeline tasks
 
-This is where we declare our pipeline tasks/stages as python functions
+This is where we declare our pipeline tasks/stages as python functions. 
+
+==
+**Understanding Ruffus pipeline tasks**
+
+Zoom in on the web browser to get a better view of the images
+![pipeline_qcplink_tasks15-20_ruffus_excerpt8](https://cloud.githubusercontent.com/assets/8364031/9571141/36006e68-4f99-11e5-8e29-0b281e362206.png)
+
+Ruffus pipeline tasks can be viewed as having four main sections:
+
+1. Goal of the task is typically written in the form a -> b. 
+This symbolizes the idea that file_a will be used to generate file_b
+
+2. Ruffus decorators chain together the tasks in the pipeline and outline the order in which tasks should be carried out. 
+ * The @transform decorator takes the **Output(s)** from a previous task and plugs them in as **Input(s)** for the next, thereby linking the two tasks together. 
+ * The @follows decorator specifies task dependency e.g. instead of executing task5 after task4, @follows can be invoked to ensure that task5 will run immediately after task3.
+
+3. The main function (a regular python function) parses the inputs and outputs received from the @transform decorator, assigning the .Success file to the flagFile variable and other input and/or output values to their respective variables. Finally the main function name and the input and output variables required by the main function are passed to runStageCheck as parameters.
+
+4. A call to runStageCheck prompts Rubra to generate a PBS shell script in order to send the job/task to the batch queue system (i.e. cluster).
+
+See [Ruffus manual](http://www.ruffus.org.uk/tutorials/new_tutorial/introduction.html#new-manual-introduction)
+
+**Keypoint:** Ruffus pipelines are modularized hence each task will only have one main function.
+
+==
+
+Having looked at the structure of ruffus tasks, let us add tasks to our own pipeline
 
 template: `pipeline_quickstart.py`
 
@@ -261,7 +288,7 @@ our pipeline: `pipeline_checkduplicates.py`
 # Pipeline tasks
 #==========================================
 
-#Themes to describe related tasks 
+#Theme to describe related tasks 
 """ Tasks 1.0 - 1.3: Identify and remove duplicate markers """
 
 #Task goal 
