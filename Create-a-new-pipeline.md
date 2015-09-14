@@ -284,6 +284,7 @@ def checkfor_duplicate_markers(inputs, outputs):
     runStageCheck('checkfor_duplicate_markers', flagFile, orig_plink_bfiles)
     print "Task 1.0 completed successfully \n"
 
+
 #Task1.1: qcplink_check_duplicate_markers.log -> duplicates.txt
 
 @transform(checkfor_duplicate_markers,                                     # Input             = qcplink
