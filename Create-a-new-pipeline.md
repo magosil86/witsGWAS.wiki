@@ -392,5 +392,6 @@ def identify_indiv_discordant_sexinfo(inputs, outputs):
 
 ```
 
+Tip! It would be useful to also take a look at `pipeline_qcaffymetrix.py` to become more familiar with how ruffus pipelines are written.
 
 Still under development. Please check back later!
