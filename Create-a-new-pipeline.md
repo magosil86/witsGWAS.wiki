@@ -294,7 +294,7 @@ our pipeline: `pipeline_checkduplicates.py`
 #Task1.0: orig_plink_bfiles -> qcplink_check_duplicate_markers.log
 
 #Ruffus decorator
-@transform('checkduplicates.Start',                                         # Input             = checkduplicates
+@transform('checkduplicates.Start',                                 # Input             = checkduplicates
            suffix('.Start'),                                        # Input suffix      = .Start
            '.CheckDuplicateMarkers.Success')                        # Output suffix     = .CheckDuplicateMarkers.Success 
 
