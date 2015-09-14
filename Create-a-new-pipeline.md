@@ -3,10 +3,9 @@
 ### To-do list
 * Set a **single** goal for the pipeline
 * Take pen and paper and sketch a flowchart of tasks to be carried out
-* Select a pipeline style
 * Use the **pipeline_quickstart** templates to build a witsGWAS pipeline
 
-We will create a pipeline using the first five tasks of the PLINK QC pipeline to highlight the differences between the three pipeline styles (***Classic Ruffus, connect-by-flagFiles*** and ***mixed***)
+We will create a pipeline using the first five tasks of the PLINK QC pipeline
 
 To build a witsGWAS pipeline we will need the following files:
  * `pipeline_quickstart.py` (**ruffus pipeline**)
@@ -22,12 +21,11 @@ Step2: Sketch out the pipeline tasks and their order of execution
 
 ![pipeline_quickstart6](https://cloud.githubusercontent.com/assets/8364031/9836635/9de633c6-5a18-11e5-9fd3-8065c7e1d508.png)
 
-Step3: Select a pipeline style
+Step3: Build the pipeline style
 
-### Building a ***classic Ruffus*** pipeline
 
 **Key points to consider:**
-*classic* ruffus pipelines are most useful when the outputs from the previous step will be directly used as inputs for the next step. Moreover, classic ruffus pipelines keep consistent filename prefixes. 
+Ruffus pipelines use the outputs from the previous step as inputs for the next step. 
 
 Editing the `pipeline_quickstart.py` template to build a pipeline called `pipeline_checkduplicates.py`
 
@@ -393,13 +391,5 @@ def identify_indiv_discordant_sexinfo(inputs, outputs):
 
 ```
 
-
-
-
-###### pipeline tasks
-
-Building a ***connect-by-flagFiles*** pipeline
-
-Building a ***mixed*** pipeline
 
 Still under development. Please check back later!
