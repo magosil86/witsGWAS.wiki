@@ -222,7 +222,7 @@ our pipeline: `pipeline_checkduplicates.py`
 
 This section should be left as is
 
-###### Initiating the pipeline and declaring pipeline tasks
+###### Initiating the pipeline
 
 We need to create a starting point for our pipeline. This is where we generate an empty file to initialize the pipeline. 
 template: `pipeline_quickstart.py`
@@ -243,7 +243,7 @@ our pipeline: `pipeline_checkduplicates.py`
 # create a flagfile to start the pipeline
 FM.create_emptyfile('checkduplicates.Start')
 ```
-
+###### Declaring pipeline tasks
 
 
 
