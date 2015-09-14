@@ -358,7 +358,7 @@ def extract_duplicate_marker_rsids(inputs, outputs):
 def remove_duplicate_markers(inputs, outputs):
 
     """
-    Remove duplicates markers and generate qcplink.{fam, bim, bed}.
+    Remove duplicates markers and generate no_duplicates.{fam, bim, bed}.
     """
     
     duplicate_marker_rsids = inputs[1]
@@ -373,7 +373,7 @@ def remove_duplicate_markers(inputs, outputs):
 
 """ Tasks 1.4-2: Identify individuals with discordant sex information """
 
-#Task1.4: qcplink_bfiles -> sexstat.sexcheck
+#Task1.4: no_duplicates_bfiles -> sexstat.sexcheck
 
 @transform(remove_duplicate_markers,                                # Input             = qcplink
            suffix('.RemoveDuplicateMarkers.Success'),               # Input suffix      = .RemoveDuplicateMarkers.Success
@@ -386,7 +386,7 @@ def identify_indiv_discordant_sexinfo(inputs, outputs):
     flagFile = outputs
     print "Identifying individuals with discordant sex information."
     print "results will be written to sexstat.sexcheck"
-    runStageCheck('identify_indiv_discordant_sexinfo', flagFile, qcplink_bfiles)
+    runStageCheck('identify_indiv_discordant_sexinfo', flagFile, no_duplicates_bfiles)
     print "Task 1.4 completed successfully \n"
 
 ```
