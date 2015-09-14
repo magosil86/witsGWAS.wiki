@@ -240,10 +240,20 @@ our pipeline: `pipeline_checkduplicates.py`
 # Pipeline declarations
 #==========================================
 
-# create a flagfile to start the pipeline
+# create a flagFile to start the pipeline
 FM.create_emptyfile('checkduplicates.Start')
 ```
+
 ###### Declaring pipeline tasks
+
+This is where we declare our pipeline tasks/stages as python functions
+
+```python
+# Pipeline tasks
+#==========================================
+```
+
+
 
 
 
