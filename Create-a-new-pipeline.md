@@ -584,6 +584,20 @@ our pipeline: `pipeline_checkduplicates_config.py`
 
 ![pipeline_checkduplicates_stages_config7](https://cloud.githubusercontent.com/assets/8364031/10265361/746a8f98-6a25-11e5-8844-086a940f49f7.png)
 
+### Phase4:
+
+Editing the `QuickstartUserInput.py` template to create `CheckduplicatesUserInput.py`
+
+This is where we set the project name, author, cutoffs (if any) and input files
+
+
+template: `QuickstartUserInput.py`
+
+![pipeline_checkduplicates_stages_config8](https://cloud.githubusercontent.com/assets/8364031/10265568/51eda830-6a2d-11e5-8c8d-56e51893b294.png)
+
+our pipeline: `CheckduplicatesUserInput.py`
+
+![pipeline_checkduplicates_stages_config9](https://cloud.githubusercontent.com/assets/8364031/10265578/df80d3de-6a2d-11e5-811d-d094fcd685ac.png)
 
 
 
