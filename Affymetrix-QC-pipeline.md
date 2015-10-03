@@ -92,4 +92,6 @@ The Affymetrix QC pipeline results will be stored in the current project directo
 
 ## Example dataset with results of analysis
 
+[example_dataset](https://github.com/magosil86/witsGWAS/wiki/Examples)
+
 
