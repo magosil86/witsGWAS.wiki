@@ -460,10 +460,14 @@ if I.sexinfo_available:
 ```
 
 Adding a `bash` command to write out duplicate markers:
+Since we know this task only takes a few minutes to run and does not require much memory, we can decide to lessen the resources (walltime, memory and processors) availed to it.
 
 ```python
 		"write_out_duplicate_markers": {
 			"command": "if grep 'Duplicate' %plink_log_duplicate_markers > duplicates.txt; then echo 'Duplicates found'; else echo 'No duplicates found'; fi"
+			"procs": 20
+			"walltime": 0:30:00
+			"memInGB": 8
 		},
 ```
 
