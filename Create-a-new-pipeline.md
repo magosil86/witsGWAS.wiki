@@ -548,5 +548,40 @@ else:
 
 ### Phase3:
 
+Editing the `pipeline_quickstart_config.py` template to create `pipeline_checkduplicates_config.py`
+
+###### Inputs and cutoffs
+
+This is where we organize the user inputs and pre-selected cutoffs into dictionaries.
+`pipeline_checkduplicates.py` will then access user supplied information through these dictionaries.
+
+template: `pipeline_quickstart_config.py`
+
+![pipeline_checkduplicates_stages_config4](https://cloud.githubusercontent.com/assets/8364031/10265340/22f6034a-6a25-11e5-92bc-59a0b0e32831.png)
+
+our pipeline: `pipeline_checkduplicates_config.py`
+
+![pipeline_checkduplicates_stages_config5](https://cloud.githubusercontent.com/assets/8364031/10265345/3cc1c8fe-6a25-11e5-9320-72f989913ccc.png)
+
+###### General pipeline configuaration
+
+This pipeline dictionary is where: 
+
+1. we name the Logging directory and Log file 
+2. set the default number of processors for each task
+3. specify the last task of the pipeline
+4. specify whether you would like the pipeline to run from start -> end (first task to last task) or end -> start (rebuild from last task to first task)
+
+template: `pipeline_quickstart_config.py`
+
+![pipeline_checkduplicates_stages_config6](https://cloud.githubusercontent.com/assets/8364031/10265378/ca77f326-6a25-11e5-97a8-eb3da23233b4.png)
+
+our pipeline: `pipeline_checkduplicates_config.py`
+
+![pipeline_checkduplicates_stages_config7](https://cloud.githubusercontent.com/assets/8364031/10265361/746a8f98-6a25-11e5-8844-086a940f49f7.png)
+
+
+
+
 
 Still under development. Please check back later!
