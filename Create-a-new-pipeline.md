@@ -28,6 +28,8 @@ Step3: Build the pipeline
 * Outputs of previous tasks are submitted as inputs to the next task
 * Filename prefixes are kept consistent to help ruffus connect tasks together
 
+### Phase1:
+
 Editing the `pipeline_quickstart.py` template to build a pipeline called `pipeline_checkduplicates.py`
 
 ###### pipeline overview section
@@ -393,5 +395,158 @@ def identify_indiv_discordant_sexinfo(inputs, outputs):
 ```
 
 Tip! It would be useful to also take a look at `pipeline_qcaffymetrix.py` to become more familiar with how ruffus pipelines are written.
+
+### Phase2:
+
+
+Editing the `pipeline_quickstart_stages_config.py` template to create `pipeline_checkduplicates_stages_config.py`
+
+###### Imports
+
+We use imports to access information from the `witsgwasSoftware.py` or `UserInput.py`
+
+for example: 
+
+1. was used in PlinkQC pipelines (e.g. `pipeline_qcplink_tasks15-20of20_stages_config.py`) when specifying the commands that should be run depending on whether the user had supplied sexinfo in the `PlinkUserInput.py` file.
+
+2. when running the pipeline without the aid of a module file to set the environment, then the software programs can be called directly by importing `witsgwasSoftware.py` (This is commented out in most of the `witsGWAS` pipelines as the `gwaspipe` module is available.)
+
+
+template: `pipeline_quickstart_stages_config.py`
+
+![pipeline_checkduplicates_estages_config1b](https://cloud.githubusercontent.com/assets/8364031/10262755/7c9112d0-69cd-11e5-8963-53598478df55.png)
+
+our pipeline: `pipeline_checkduplicates_stages_config.py`
+
+This imports section may be left as is
+
+![pipeline_checkduplicates_stages_config1](https://cloud.githubusercontent.com/assets/8364031/10262660/a218edce-69c9-11e5-86c3-e517149fce7e.png)
+
+###### stageDefaults
+
+The amount of runtime (walltime), memory and type of queue provided by default to each task  in the pipeline can be changed in stageDefaults.
+
+Tip! Broad settings e.g. 16GB mem, 6hrs runtime can be provided here and later tweaked for each task depending on our experience of how long a particular tasks take.
+
+
+template: `pipeline_quickstart_stages_config.py`
+
+![pipeline_checkduplicates_stages_config2](https://cloud.githubusercontent.com/assets/8364031/10262796/32e39688-69cf-11e5-94fa-91a47c56f6ab.png)
+
+our pipeline: `pipeline_checkduplicates_stages_config.py`
+
+We will leave the settings as they are for now.
+
+###### stage commands
+
+`pipeline_checkduplicates.py` only lists the tasks (i.e. defines them as python functions) and calls them sequentially using runStageCheck.  Here, we will specify the commands to be carried out when the tasks in `pipeline_checkduplicates.py` are run.
+template: `pipeline_quickstart_stages_config.py`
+
+![pipeline_checkduplicates_stages_config3](https://cloud.githubusercontent.com/assets/8364031/10262830/4d2ff0e4-69d0-11e5-8a7e-02b4e70c9225.png)
+
+
+our pipeline: `pipeline_checkduplicates_stages_config.py`
+
+Note: We have added an if statement in the stage commands section to be able to specify conditions under which certain commands will be run (e.g. availability of sexinfo)
+
+Adding a PLINK command to check for the presence of duplicate markers:
+
+```python
+if I.sexinfo_available:
+	stages = {
+		"checkfor_duplicate_markers": {
+			"command": plink1 + " --noweb --bfile %orig_plink_bfiles --out qcplink_check_duplicate_markers"
+		},
+```
+
+Adding a `bash` command to write out duplicate markers:
+
+```python
+		"write_out_duplicate_markers": {
+			"command": "if grep 'Duplicate' %plink_log_duplicate_markers > duplicates.txt; then echo 'Duplicates found'; else echo 'No duplicates found'; fi"
+		},
+```
+
+Adding a `python` command to extract duplicate marker rsIDs
+
+```python
+		"extract_duplicate_marker_rsids": {
+			"command": python + " ../../extract_duplicate_marker_rsids.py"
+		},
+```
+
+Adding a command to remove duplicate markers using PLINK1.07
+
+```python
+		"remove_duplicate_markers": {
+			"command": plink1 + " --noweb --bfile %orig_plink_bfiles --exclude %duplicate_marker_rsids --make-bed --out qcplink"
+		},
+```
+
+Adding a command to remove duplicate markers using PLINK1.9
+
+If sexinfo is available, the last task will be:
+
+```python
+		"identify_indiv_discordant_sexinfo": {
+			"command": plink + " --bfile %qcplink_bfiles --check-sex --out sexstat"
+		},
+```
+
+If sexinfo is Not available, the last task will be:
+
+```python
+		"identify_indiv_discordant_sexinfo": {
+			"command": plink1 + " --noweb --bfile %qcplink_bfiles --allow-no-sex --check-sex --out sexstat"
+		},	
+		
+	}
+```
+Note: Adding an `IF` condition, allows us to carry out the last task using different versions of PLINK depending on whether sexinfo is available. This is useful for instances where one might want to provide a different command altogether to the task depending on whether the task condition is met.
+
+Altogether
+
+```python
+if I.sexinfo_available:
+	stages = {
+		"checkfor_duplicate_markers": {
+			"command": plink1 + " --noweb --bfile %orig_plink_bfiles --out qcplink_check_duplicate_markers"
+		},
+		"write_out_duplicate_markers": {
+			"command": "if grep 'Duplicate' %plink_log_duplicate_markers > duplicates.txt; then echo 'Duplicates found'; else echo 'No duplicates found'; fi"
+		},
+		"extract_duplicate_marker_rsids": {
+			"command": python + " ../../extract_duplicate_marker_rsids.py"
+		},
+		"remove_duplicate_markers": {
+			"command": plink1 + " --noweb --bfile %orig_plink_bfiles --exclude %duplicate_marker_rsids --make-bed --out qcplink"
+		},
+		"identify_indiv_discordant_sexinfo": {
+			"command": plink + " --bfile %qcplink_bfiles --check-sex --out sexstat"
+		},
+
+else:
+	stages = {
+		"checkfor_duplicate_markers": {
+			"command": plink1 + " --noweb --bfile %orig_plink_bfiles --allow-no-sex --out qcplink_check_duplicate_markers"
+		},
+		"write_out_duplicate_markers": {
+			"command": "if grep 'Duplicate' %plink_log_duplicate_markers > duplicates.txt; then echo 'Duplicates found'; else echo 'No duplicates found'; fi"
+		},
+		"extract_duplicate_marker_rsids": {
+			"command": python + " ../../extract_duplicate_marker_rsids.py"
+		},
+		"remove_duplicate_markers": {
+			"command": plink1 + " --noweb --bfile %orig_plink_bfiles --allow-no-sex --exclude %duplicate_marker_rsids --make-bed --out qcplink"
+		},
+		"identify_indiv_discordant_sexinfo": {
+			"command": plink1 + " --noweb --bfile %qcplink_bfiles --allow-no-sex --check-sex --out sexstat"
+		},	
+		
+	}
+```
+
+
+
 
 Still under development. Please check back later!
