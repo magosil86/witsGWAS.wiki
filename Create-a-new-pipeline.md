@@ -504,7 +504,7 @@ If sexinfo is Not available, the last task will be:
 ```
 Note: Adding an `IF` condition, allows us to carry out the last task using different versions of PLINK depending on whether sexinfo is available. This is useful for instances where one might want to provide a different command altogether to the task depending on whether the task condition is met.
 
-Altogether
+Putting all the tasks together:
 
 ```python
 if I.sexinfo_available:
