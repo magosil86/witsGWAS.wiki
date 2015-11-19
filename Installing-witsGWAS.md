@@ -91,7 +91,7 @@ prepend-path  PYTHONPATH /opt/exp_soft/bioinf/lib64/python/
 ```
 
 ### 4. Download the witsGWAS codebase
-provide link to binaries
+[witsGWAS-0.1.0](https://github.com/magosil86/witsGWAS/releases)
 
 ===
 **Note to WITS cluster users:** 
