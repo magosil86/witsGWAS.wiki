@@ -204,4 +204,9 @@ ruffus.ruffus_exceptions.error_node_not_task:
     Target task 'pipeline_qcaffymetrix.update_plink_phenotypes' is not a pipelined task in Ruffus. Have you mis-spelt the function name?
 ```
 
-**Recourse:** The affyqc example dataset does NOT have phenotype data hence the plink_phenotypes_cases variable should just have a single blank space between the single quotes e.g. `plink_phenotypes_cases = ' '`
+**Recourse:** The affyqc example dataset does NOT have phenotype data hence the end task should be specified in the rubra command e.g. 
+
+```bash
+rubra pipeline_qcaffymetrix.py --config pipeline_qcaffymetrix_stages_config.py pipeline_qcaffymetrix_config.py AffymetrixUserInput.py --end make_celfiles_binary --style print
+```
+and the `plink_phenotypes_cases` variable should be assigned an empty string e.g. `plink_phenotypes_cases = ''`
