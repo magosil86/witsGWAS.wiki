@@ -21,7 +21,7 @@
 
 * [[Modify an existing pipeline]]
 * [[Create a new pipeline]]
-* [[Examples]]
+
 
 
 **Advanced GWAS topics**
