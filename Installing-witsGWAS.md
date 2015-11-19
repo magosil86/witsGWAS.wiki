@@ -26,6 +26,10 @@ witsGWAS software requirements
 | Rubra                  | 0.1.5    |
 | Ruffus                 | 2.2      |
 
+Download the witsGWAS codebase
+
+[witsGWAS-0.1.0](https://github.com/magosil86/witsGWAS/releases)
+
 Installing Rubra
 
 * git clone https://github.com/bjpop/rubra
@@ -90,8 +94,6 @@ prepend-path LD_LIBRARY_PATH /opt/exp_soft/bioinf/lib
 prepend-path  PYTHONPATH /opt/exp_soft/bioinf/lib64/python/
 ```
 
-### 4. Download the witsGWAS codebase
-[witsGWAS-0.1.0](https://github.com/magosil86/witsGWAS/releases)
 
 ===
 **Note to WITS cluster users:** 
