@@ -106,3 +106,16 @@ more /etc/modulefiles/gwaspipe
  2. WITS cluster users need NOT apply any changes to Rubra's `cluster_job.py`
  3. WITS cluster users do NOT need to create the environment module `gwaspipe` as it is already available on the cluster
 
+# Examples
+
+
+For each pipeline in witsGWAS, an example dataset and corresponding results have been included in the example_datasets sub-directory.
+
+| Pipeline                | Dataset   |
+| :-------------          |:------------- |
+| **Affymetrix QC**       | affyqc | 
+|                         | affyqc_no-pheno-info |
+| **PLINK QC**            | plinkqc |
+|                         | plinkqc_no-sex-info  |
+| **Association testing** | assoc_testing |
+|                         | assoc_testing_no-sex-info  |
