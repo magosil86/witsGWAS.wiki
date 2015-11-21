@@ -241,3 +241,5 @@ The results from running tasks 15-20 will be added to the project folder created
 
 
 ## Example dataset with results of analysis
+
+See plinkqc and plinkqc_no-sex-info in the example_datasets sub-directory
