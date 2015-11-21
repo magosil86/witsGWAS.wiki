@@ -33,6 +33,7 @@
 **Getting help**
 
 * [[witsGWAS FAQ]]
+* [[User Group]]
 * [[Further reading]]
 
 
