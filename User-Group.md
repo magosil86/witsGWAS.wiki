@@ -1,0 +1,1 @@
+To learn about witsGWAS updates, report bugs, get help beyond the FAQ page, suggest new features or just interact with other users, sign up to the witsGWAS-users google group. [witsGWAS-users](https://groups.google.com/forum/#!forum/witsgwas-users)
