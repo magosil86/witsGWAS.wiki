@@ -144,7 +144,7 @@ To re -run a single task, type the commands below at the unix prompt
 
 ```bash
 cd witsGWAS/
-rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task_name' --style run
+rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task_name' --rebuild fromend --style run
 ```
 
 Repeat multiple tasks 
@@ -153,9 +153,20 @@ To re -run multiple tasks, type the commands below at the unix prompt
 
 ```bash
 cd witsGWAS/
-rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task1_name' 'task2_name' --style run
+rubra pipeline_name.py --config pipeline_name_config.py pipeline_name_stages_config.py PipelineUserInput.py --force 'task1_name' 'task2_name' --rebuild fromend --style run
 ```
 
+**Key point:** For all pipelines except `pipeline_qcplink_tasks6-14.py` and `pipeline_qcplink_tasks15-20.py`, repeating tasks requires an extra step
+
+Edit the pipeline_name.py to specify the current project directory and circumvent the generation of a new project directory
+
+```python
+# comment out the statement below in your pipeline_name.py file
+#SC.CURRENT_PROJECT_DIR = (os.path.join(SC.witsGWAS_PROJECTS_DIR, working_files['projectname']) + '-qcaffy-' + working_files['projectauthor'] + '-' + datetime.datetime.now().strftime('%Y-%m-%d_%H-%M-%S') + '/')
+
+# uncomment the statement below and provide the absolute path to your current project directory
+SC.CURRENT_PROJECT_DIR = ('/home/lerato/witsGWAS/projects/h3data-2015-08-10_13-11-32/')
+```
 
 Using `.pbs` files to repeat tasks
 
