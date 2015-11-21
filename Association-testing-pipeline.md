@@ -119,6 +119,6 @@ A new folder for the results will be created under the `witsGWAS/projects/` dire
 
 ## Example dataset with results of analysis
 
-
+See assoc_testing and assoc_testing_no-sex-info in the example_datasets sub-directory
 
 
