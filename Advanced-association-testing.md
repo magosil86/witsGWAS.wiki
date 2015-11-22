@@ -40,6 +40,7 @@ This pipeline assumes the following QC steps have been carried out:
 **Divergent Ancestry:**
 
 1. PCA to Exclude individuals showing divergent ancestry
+2. Requires a path to a `.evec` file (generated from pca analysis)
 
 **Tip:** To do pca on PLINK Qced files, 
 
