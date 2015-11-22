@@ -42,11 +42,15 @@ This pipeline assumes the following QC steps have been carried out:
 1. PCA to Exclude individuals showing divergent ancestry
 2. Requires a path to a `.evec` file (generated from pca analysis)
 
-**Tip:** To do pca on PLINK Qced files, 
+**Tip:** instead of running the basic tasks15-20 sub-pipeline in PLINK QC
+```bash
+rubra pipeline_qcplink_tasks15-20of20.py --config pipeline_qcplink_tasks15-20of20_stages_config.py pipeline_qcplink_tasks15-20of20_config.py PlinkUserInput.py --style run
+```
+Use the extended tasks15-20 sub-pipeline in order to generate a .evec file 
 
-1. `cd` into the current project directory after a PLINK QC run then type: 
-
-2. `bash ../../../witsGWAS/runpca.sh qced_plink` 
+```bash
+rubra pipeline_qcplink_tasks15-20of20_extended.py --config pipeline_qcplink_tasks15-20of20_stages_config_extended.py pipeline_qcplink_tasks15-20of20_config_extended.py PlinkUserInput.py --style run
+```
 
 
 **Pipeline Options:**
