@@ -41,6 +41,12 @@ This pipeline assumes the following QC steps have been carried out:
 
 1. PCA to Exclude individuals showing divergent ancestry
 
+**Tip:** To do pca on PLINK Qced files, 
+
+1. `cd` into the current project directory after a PLINK QC then run: 
+
+2. `bash ../../../witsGWAS/runpca.sh qced_plink` 
+
 
 **Pipeline Options:**
 
