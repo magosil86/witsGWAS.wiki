@@ -43,7 +43,7 @@ This pipeline assumes the following QC steps have been carried out:
 
 **Tip:** To do pca on PLINK Qced files, 
 
-1. `cd` into the current project directory after a PLINK QC then run: 
+1. `cd` into the current project directory after a PLINK QC run then type: 
 
 2. `bash ../../../witsGWAS/runpca.sh qced_plink` 
 
