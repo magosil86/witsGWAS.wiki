@@ -42,17 +42,6 @@ This pipeline assumes the following QC steps have been carried out:
 1. PCA to Exclude individuals showing divergent ancestry
 2. Requires a path to a `.evec` file (generated from pca analysis)
 
-**Tip:** instead of running the basic tasks15-20 sub-pipeline in PLINK QC
-```bash
-rubra pipeline_qcplink_tasks15-20of20.py --config pipeline_qcplink_tasks15-20of20_stages_config.py pipeline_qcplink_tasks15-20of20_config.py PlinkUserInput.py --style run
-```
-Use the extended tasks15-20 sub-pipeline in order to generate a .evec file 
-
-```bash
-rubra pipeline_qcplink_tasks15-20of20_extended.py --config pipeline_qcplink_tasks15-20of20_stages_config_extended.py pipeline_qcplink_tasks15-20of20_config_extended.py PlinkUserInput.py --style run
-```
-
-
 **Pipeline Options:**
 
 For datasets missing sex info, the sexinfo_available variable in AdvancedAssocUserInput.py should be
