@@ -239,6 +239,15 @@ rubra pipeline_qcplink_tasks15-20of20.py --config pipeline_qcplink_tasks15-20of2
 ```
 The results from running tasks 15-20 will be added to the project folder created during the PLINK QC pipeline run for tasks 1-5
 
+**To identify individuals with divergent ancestry:**
+
+Use the `pipeline_qcplink_tasks15-20of20` sub-pipeline that has the suffix: `extended` 
+
+```bash
+cd witsGWAS/
+rubra pipeline_qcplink_tasks15-20of20_extended.py --config pipeline_qcplink_tasks15-20of20_stages_config_extended.py pipeline_qcplink_tasks15-20of20_config_extended.py PlinkUserInput.py --style run
+```
+
 
 ## Example dataset with results of analysis
 
