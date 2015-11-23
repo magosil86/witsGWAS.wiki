@@ -15,7 +15,7 @@
 * [[Affymetrix QC pipeline]]
 * [[PLINK QC pipeline]]
 * [[Association testing pipeline]]
-* [[Timing of Pipeline Runs]]
+* [[Timing of pipeline runs]]
 * [[witsGWAS cheat sheet]]
 
 **Extending pipelines**
