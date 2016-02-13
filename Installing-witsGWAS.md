@@ -25,6 +25,7 @@ witsGWAS software requirements
 | R                      | >= 3.2.1 |
 | Rubra                  | 0.1.5    |
 | Ruffus                 | 2.2      |
+| pyfiglet               | 0.7.4    |
 
 Download the witsGWAS codebase
 
