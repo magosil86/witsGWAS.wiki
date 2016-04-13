@@ -25,7 +25,11 @@ Once docker is installed, you will need to get the ```witsgwas```container, whic
 
 # Running
 
-Before you can run the pipeline, you'll need a dataset. Example data can be found here: [Gwas Example Data](). To use the data with the default pipeline, move the example data (raw-GWA-data.(bim),(bed),(fam)) to ```$GWAS_ROOT/gwasdata/plink```. Alternatively, to use your own data see [Custom configuration](#custom-configuration).
+Before you can run the pipeline, you'll need a dataset. Example data can be found here: [Gwas Example Data](). 
+
+To use the data with the default pipeline, move the example data __raw-GWA-data.(bim),(bed),(fam)__ to ```$GWAS_ROOT/gwasdata/plink```. 
+
+Alternatively, to use your own data see [Custom configuration](#configuration).
 
 To run the pipeline once nextflow and docker are installed, and the data is present, run the following commands:
 
@@ -62,8 +66,12 @@ Nextflow allows a lot of customisation related to the execution of a pipeline, a
 
 NOTE: Nextflow will look for a file ```nextflow.config``` in the directory from which the pipeline is run. You can modify such a file if you don't want to specify the configuration when running. It is suggested to rather specify the configuration when running as the default __local__ executor can then be used for testing.
 
-The ```GWAS_ROOT/dockerized/example_config.config``` is provided as an example configuration file for running the pipeline on a cluster.
- 
+The ```GWAS_ROOT/dockerized/example_config.config``` is provided as an example configuration file for running the pipeline on a cluster. The specified configuration applies to the whole pipeline, you can additionally configure specific processes inside the nextflow script, if specific processes should have different computational resources.
+
+To use the custom configuration, run ```nextflow -c example_config.config witsgwas_dockerized_pipeline.nf```.
+
+For more information on nextflow execution and cofiguration, see: [Nextflow executors](http://www.nextflow.io/docs/latest/executor.html) and [Nextflow configuration](http://www.nextflow.io/docs/latest/config.html)
+
 # Docker container 
 
 The __witsgwas__ docker container is provided by default as it has all the necessary binaries to run the pipeline. The Dockerfile used to build the container is at ```$GWAS_ROOT/dockerfile_witsgwas_container/Dockerfile``` which can be modified as required and then used to build an updated container, if required.
