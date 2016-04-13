@@ -2,6 +2,10 @@
 
 witsGWAS is a simple human GWAS analysis workflow built at the [Sydney Brenner Institute](http://www.wits.ac.za/academic/research/sbimb/20747/wits_bioinformatics.html) for data quality control (QC) and basic association testing. It takes away the need for having to enter individual commands at the unix prompt and rather organizes GWAS tasks sequentially (facilitated via [Ruffus](http://www.ruffus.org.uk/)) for submission to a distributed PBS Torque cluster (managed via [Rubra](https://github.com/bjpop/rubra)). Furthermore, witsGWAS monitors (using flag files) the progress of jobs/tasks submitted to the cluster on behalf of the user, courteously waiting for one job to finish before sending another one. 
 
+# Dockerized Pipeline
+
+The pipeline has been "dockerized", simplifying the setup and execution of the pipeline. Using docker allows the pipeline to be run easily on any platform, since the pipeline is run through the docker container. 
+
 #Quick Wiki Navigation
 
 | Overview | Setting up witsGWAS | Running pipelines | Extending pipelines | FAQ |
