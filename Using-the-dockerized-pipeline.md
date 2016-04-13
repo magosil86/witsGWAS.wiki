@@ -25,7 +25,7 @@ Once docker is installed, you will need to get the ```witsgwas```container, whic
 
 # Running
 
-Before you can run the pipeline, you'll need a dataset. Example data can be found here: [Gwas Example Data](). 
+Before you can run the pipeline, you'll need a dataset. Example data can be found here: [Gwas Example Data](https://drive.google.com/open?id=0B21RXx6fpsgPaW1UTjdibGpaZVk). 
 
 To use the data with the default pipeline, move the example data __raw-GWA-data.(bim),(bed),(fam)__ to ```$GWAS_ROOT/gwasdata/plink```. 
 
