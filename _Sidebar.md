@@ -9,6 +9,10 @@
 
 * [[Installing witsGWAS]]
 
+**Dockerized pipeline**
+
+* [[Using the dockerized pipeline]]
+
 **Running pipelines**
 
 * [[How witsGWAS pipelines work]]
