@@ -4,7 +4,7 @@ witsGWAS is a simple human GWAS analysis workflow built at the [Sydney Brenner I
 
 # Dockerized Pipeline
 
-The pipeline has been "dockerized", simplifying the setup and execution of the pipeline. Using docker allows the pipeline to be run easily on any platform, since the pipeline is run through the docker container. 
+The pipeline has been "dockerized", simplifying the setup and execution of the pipeline. Using docker allows the pipeline to be run easily on any platform, since the pipeline is run through the docker container. See the link in the sidebar to the right for more information.
 
 #Quick Wiki Navigation
 
