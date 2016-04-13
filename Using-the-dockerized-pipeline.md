@@ -1,5 +1,7 @@
 This page contains all information relating to the dockerized pipeline. The dockerized version of the pipeline is able to run in any environment, with minimal setup. This is possible because all the functionality required by the pipeline is included in the docker container. When the pipeline is run, commands are executed through the container, not directly on the host system.
 
+Note: ```$GWAS_ROOT``` is used to mean the root directory of the repository.
+
 # Installing
 
 The dockerized pipeline requires the following dependencies:
@@ -18,3 +20,50 @@ to the current working directory.
 ## Docker 
 
 Install docker by following the docker installation guide specific to your platform: [Docker Installation Guide](https://docs.docker.com/engine/installation/).
+
+Once docker is installed, you will need to get the ```witsgwas```container, which can be done by typing ```docker pull robclucas/witsgwas:latest```.
+
+# Running
+
+Before you can run the pipeline, you'll need a dataset. Example data can be found here: [Gwas Example Data](). To use the data with the default pipeline, move the example data (raw-GWA-data.(bim),(bed),(fam)) to ```$GWAS_ROOT/gwasdata/plink```. Alternatively, to use your own data see [Custom configuration](#custom-configuration).
+
+To run the pipeline once nextflow and docker are installed, and the data is present, run the following commands:
+
+```
+cd $GWAS_ROOT/dockerized
+nextflow witsgwas_dockerized_pipeline.nf
+```
+
+You will then see the pipeline run, and nextflow will print the status of the executed processes to the terminal.
+
+# Configuration
+
+## Pipeline specific 
+
+Configuring the pipeline for your environment is simple. For pipeline specific configuration, the parameters defined in the first 80-90 lines of ```$GWAS_ROOT/dockerized/witsgwas_dockerized_pipeline.nf``` can be modified appropriately. The following is a brief overview of the parameters and the effects they have.
+
+__params.docker_container:__ This is the name of the docker container to execute commands to. It is unlikely that this should change, however, if another container is to be used, specify the name here.
+
+__params.dock_mpoint:__ The directory in the docker container at which to mount data and scripts. For the default __witsgwas__ container, changing this will have no effect, but may be useful if the pipeline is extended.
+
+__params.plink_inputpath:__ The __relative__ (to where the executable is run) directory where the data files are. Either put data files in the default __gwasdata/plink__ directory, or change this variable to specify where the input data is.
+
+__params.script_path:__ The __relative__ (to where the executable is run) directory to where the scripts are.
+
+__params.plink_fname:__ The name of the plink input files (NOTE: This must not have the file extensions, so for the example data (raw-GWA-data.(bed),(bim),(fam)), use __raw-GWA-data__.
+
+__params.high_ld_regions_fname:__ The name of the file which specifies information for high LD regions. This file must be present in the __params.plink_inputpath__ directory for the default pipeline.
+
+__params.sexinfo_available:__ If there is sexinfo available for the pipeline. This can be true or false.
+
+## Execution specific 
+
+Nextflow allows a lot of customisation related to the execution of a pipeline, and allows for many execution environments. By default, the witsgwas pipeline uses the __local__ execution environment, which means that it will use whatever resources you have available (if you run the pipeline on the head node then all resources of __only__ the headnode will be used). This can be changed by modifying the nextflow config file, and then specifying the config file when running the pipeline.
+
+NOTE: Nextflow will look for a file ```nextflow.config``` in the directory from which the pipeline is run. You can modify such a file if you don't want to specify the configuration when running. It is suggested to rather specify the configuration when running as the default __local__ executor can then be used for testing.
+
+The ```GWAS_ROOT/dockerized/example_config.config``` is provided as an example configuration file for running the pipeline on a cluster.
+ 
+# Docker container 
+
+The __witsgwas__ docker container is provided by default as it has all the necessary binaries to run the pipeline. The Dockerfile used to build the container is at ```$GWAS_ROOT/dockerfile_witsgwas_container/Dockerfile``` which can be modified as required and then used to build an updated container, if required.
