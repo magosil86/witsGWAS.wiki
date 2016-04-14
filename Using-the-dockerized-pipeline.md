@@ -29,7 +29,7 @@ Before you can run the pipeline, you'll need a dataset. Example data can be foun
 
 To use the data with the default pipeline, move the example data __raw-GWA-data.(bim),(bed),(fam)__ to ```$GWAS_ROOT/gwasdata/plink```. 
 
-Alternatively, to use your own data see [Custom configuration](#configuration).
+Alternatively, to use your own data see [Configuration](#configuration).
 
 To run the pipeline once nextflow and docker are installed, and the data is present, run the following commands:
 
@@ -68,7 +68,7 @@ NOTE: Nextflow will look for a file ```nextflow.config``` in the directory from 
 
 The ```GWAS_ROOT/dockerized/example_config.config``` is provided as an example configuration file for running the pipeline on a cluster. The specified configuration applies to the whole pipeline, you can additionally configure specific processes inside the nextflow script, if specific processes should have different computational resources.
 
-To use the custom configuration, run ```nextflow -c example_config.config witsgwas_dockerized_pipeline.nf```.
+To use the custom configuration, run ```nextflow witsgwas_dockerized_pipeline.nf -c example_config.config```.
 
 For more information on nextflow execution and cofiguration, see: [Nextflow executors](http://www.nextflow.io/docs/latest/executor.html) and [Nextflow configuration](http://www.nextflow.io/docs/latest/config.html)
 
