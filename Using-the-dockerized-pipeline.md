@@ -31,6 +31,12 @@ To use the data with the default pipeline, move the example data __raw-GWA-data.
 
 Alternatively, to use your own data see [Configuration](#configuration).
 
+You'll also need to make the output directory for plots, in ```$GWAS_ROOT/dockerized/scripts```. This is because the directory is empty and is hence removed by git. To add the directory, from ```$GWAS_ROOT/dockerized```, run:
+
+```
+mkdir scripts/qcplink_plots
+```
+
 To run the pipeline once nextflow and docker are installed, and the data is present, run the following commands:
 
 ```
@@ -39,6 +45,8 @@ nextflow witsgwas_dockerized_pipeline.nf
 ```
 
 You will then see the pipeline run, and nextflow will print the status of the executed processes to the terminal.
+
+__NOTE__: By default, the witsgwas pipeline uses the __local__ execution environment, which means that it will use whatever resources you have available, from where ever you run the pipeline (if you run the pipeline on the head node then all resources of __only__ the headnode will be used, if you run the pipeline using a laptop, it will use the laptop's resources). To change this, see the [Execution Specific](#execution-specific) section of the configuration section below.
 
 # Configuration
 
@@ -62,7 +70,7 @@ __params.sexinfo_available:__ If there is sexinfo available for the pipeline. Th
 
 ## Execution specific 
 
-Nextflow allows a lot of customisation related to the execution of a pipeline, and allows for many execution environments. By default, the witsgwas pipeline uses the __local__ execution environment, which means that it will use whatever resources you have available (if you run the pipeline on the head node then all resources of __only__ the headnode will be used). This can be changed by modifying the nextflow config file, and then specifying the config file when running the pipeline.
+As mentioned above, the default executor is the __local__ executor, which is not ideal for clusters. This can be changed by modifying the nextflow config file, and then specifying the config file when running the pipeline.
 
 NOTE: Nextflow will look for a file ```nextflow.config``` in the directory from which the pipeline is run. You can modify such a file if you don't want to specify the configuration when running. It is suggested to rather specify the configuration when running as the default __local__ executor can then be used for testing.
 
