@@ -1,0 +1,1 @@
+![opportunities_pipelines](https://cloud.githubusercontent.com/assets/8364031/9566682/b6519276-4f0e-11e5-8cd1-466eb5b39f1c.png)
